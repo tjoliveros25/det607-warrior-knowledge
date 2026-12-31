@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warrior Knowledge flight plan</title>
+<meta name="description" content="A six-week Warrior Knowledge study path for AFROTC Det 607 cadets: flashcards, matching, ordering, typing, listening and recite practice, with a reference library on Air Force history, leadership styles and team stages.">
+<meta name="theme-color" content="#0B1D3F">
+<meta property="og:title" content="Warrior Knowledge flight plan">
+<meta property="og:description" content="Six weeks of Warrior Knowledge practice for AFROTC Det 607 cadets, each week building on the last.">
+<meta property="og:image" content="crest.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-display:swap;src:url(fonts/barlow-condensed-900.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(fonts/rajdhani-600.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(fonts/rajdhani-700.woff2) format("woff2")}
+:root{
+ --deep:#09172C;--navy:#0B1D3F;--navy2:#143B70;--blue:#0067B1;--gold:#FFC627;--gold2:#C9A24E;--ink:#0d1b3d;--mute:#5b6b8c;--line:#d6deec;--sky:#E1EAF8;
+ --ok:#16794a;--okbg:#e1f4e9;--bad:#b3261e;--badbg:#fbe4e2;
+ --wk:#0067B1;--wkd:#003F73;--wkt:#fff;--wka:#FFC627;
+ --cond:"Barlow Condensed","Arial Narrow",sans-serif;--num:Rajdhani,"Barlow Condensed",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--cond);line-height:.95;margin:0;font-weight:900;letter-spacing:.005em}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.kick{display:block;font:800 13px/1.2 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lines{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 1px,transparent 1px 46px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- hero: the board's operations-brief panel ---------- */
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,var(--deep) 0%,var(--navy2) 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(640px,88vh)}
+.hero-l{padding:clamp(28px,5vw,64px) max(4vw,18px) 40px;padding-left:max(calc((100vw - 1240px)/2 + 4vw),18px);display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:76px;height:76px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.brand .kick{font-size:clamp(13px,1.4vw,16px);letter-spacing:.3em}
+.schools{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfd9ee}
+.schools i{font-style:normal;display:inline-flex;align-items:center;gap:7px}
+.schools i::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--r,#fff)}
+.hero h1{font-size:clamp(60px,9.4vw,136px);text-transform:uppercase;line-height:.84;margin-top:clamp(10px,3vw,34px)}
+.hero h1 span{display:block;color:var(--gold)}
+.sub{font:600 clamp(14px,1.6vw,19px)/1.2 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#dbe4f5;margin:0}
+.lede{max-width:52ch;color:#c8d4ec;margin:0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-r{position:relative;background:linear-gradient(160deg,#1a5aa8,#0f3e7d);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);padding:clamp(28px,5vw,64px) max(calc((100vw - 1240px)/2 + 4vw),18px) 40px 24%;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero-r::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(var(--gold),var(--gold)) no-repeat;clip-path:polygon(78% 0,86% 0,8% 100%,0 100%);pointer-events:none}
+.big{display:flex;align-items:baseline;gap:6px;font-family:var(--num);font-weight:700;line-height:.8}
+.big b{font-size:clamp(110px,13vw,190px);letter-spacing:-.02em}
+.big span{font-size:clamp(40px,4.5vw,64px);color:var(--gold)}
+.meter-bar{height:10px;background:rgba(255,255,255,.18);overflow:hidden;max-width:360px}
+.meter-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s ease}
+.next{border-top:1px solid rgba(255,255,255,.25);padding-top:18px;max-width:380px}
+.next strong{display:block;font:800 clamp(24px,2.4vw,32px)/1.05 var(--cond);margin-top:8px}
+.staff{display:flex;align-items:center;gap:10px;color:#dbe4f5;font-size:14px;cursor:pointer}
+.staff input{width:20px;height:20px;accent-color:var(--gold)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-r{clip-path:none;padding:28px max(4vw,18px) 34px}.hero-r::before{inset:0 0 auto 0;width:auto;height:6px;clip-path:none}}
+
+.ticker{display:flex;align-items:stretch;background:var(--deep);border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:2}
+.ticker .tag{flex:none;background:var(--gold);color:var(--navy);font:900 15px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;padding:14px 34px 14px max(calc((100vw - 1240px)/2 + 4vw),18px);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);display:flex;align-items:center}
+.roll{overflow:hidden;flex:1;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.track{display:flex;width:max-content;white-space:nowrap;animation:roll 70s linear infinite;font-size:15px;color:#e8eefb}
+.track span{flex:none;padding:0 22px}
+.track>[aria-hidden]{padding:0}
+.track>[aria-hidden]::before{content:none}
+.track span::before{content:"/";color:var(--gold);font-weight:700;margin-right:22px}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{flex-wrap:wrap;white-space:normal}.track [aria-hidden]{display:none}}
+
+/* ---------- buttons ---------- */
+.btn,.tabs button{--bg:var(--navy);--bd:var(--navy);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;background:none;color:#fff;font:800 16px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:filter .15s}
+.btn::before,.tabs button::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border:2px solid var(--bd);transform:skewX(-14deg)}
+.btn:hover,.tabs button:hover{filter:brightness(1.1)}
+.btn.gold{--bg:var(--gold);--bd:var(--gold);color:var(--navy)}
+.btn.line{--bg:transparent;--bd:rgba(255,255,255,.6);color:#fff}
+.btn.ghost{--bg:#fff;--bd:var(--line);color:var(--navy)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+
+/* ---------- flight path ---------- */
+.flight{background:var(--sky);background-image:radial-gradient(rgba(11,29,63,.09) 1.5px,transparent 1.6px);background-size:22px 22px;padding:clamp(36px,5vw,64px) 0}
+.sec-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.sec-head h2{font-size:clamp(40px,5vw,64px);text-transform:uppercase;color:var(--navy)}
+.sec-head .kick{color:var(--navy2);margin-bottom:8px}
+.sec-head p{margin:0;color:var(--mute);max-width:46ch}
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.lvl{--wk:#0067B1;--wkd:#003F73;--wkt:#fff;position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:210px;padding:16px 16px 18px;border:0;color:var(--wkt);background:linear-gradient(150deg,var(--wk),var(--wkd));overflow:hidden;box-shadow:0 10px 24px -14px rgba(9,23,44,.55);transition:transform .2s}
+.lvl::after{content:"";position:absolute;right:-30px;top:-10px;width:22px;height:140%;background:var(--wka,var(--gold));transform:rotate(18deg);opacity:.9}
+.lvl:hover{transform:translateY(-3px)}
+.lvl .num{font:700 64px/.8 var(--num);letter-spacing:-.02em}
+.lvl small{font:800 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:6px}
+.lvl strong{font:900 24px/1 var(--cond);text-transform:uppercase}
+.lvl .how{font-size:13px;opacity:.85;line-height:1.35}
+.lvl .st{margin-top:auto;font:700 13px/1.3 Inter,sans-serif;display:flex;align-items:center;gap:6px}
+.lvl.done .st::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:12px}
+.lvl.locked{background:#c9d3e4;color:#43506b;box-shadow:none}
+.lvl.locked::after{background:#aebbd2}
+.lvl.locked .st::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(15% 45%,15% 30%,30% 8%,70% 8%,85% 30%,85% 45%,100% 45%,100% 100%,0 100%,0 45%,15% 45%,30% 45%,30% 32%,38% 20%,62% 20%,70% 32%,70% 45%)}
+.lvl.cur{outline:4px solid var(--gold);outline-offset:3px}
+@media(max-width:1000px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.lvl{min-height:180px}.lvl .num{font-size:52px}}
+.method{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.method span{background:#fff;border-left:4px solid var(--gold);padding:8px 14px;font:800 15px/1.1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+
+/* ---------- this week: a different board panel per week ---------- */
+#week{scroll-margin-top:0}
+.band{position:relative;color:var(--wkt);background:linear-gradient(135deg,var(--wk) 0%,var(--wkd) 100%);overflow:hidden;padding:clamp(30px,4.5vw,56px) 0 clamp(26px,4vw,48px)}
+.band::after{content:"";position:absolute;top:0;bottom:0;right:22%;width:16px;background:var(--wka);transform:skewX(-20deg);opacity:.95}
+.band::before{content:"";position:absolute;top:0;bottom:0;right:calc(22% + 30px);width:4px;background:var(--wka);transform:skewX(-20deg);opacity:.5}
+.wm{position:absolute;right:-1vw;bottom:-.18em;font:900 clamp(90px,15vw,220px)/1 var(--cond);text-transform:uppercase;color:currentColor;opacity:.08;white-space:nowrap;pointer-events:none;user-select:none}
+.band .wrap{position:relative;z-index:1;display:flex;flex-wrap:nowrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.band .kick{color:var(--wka)}
+.band h2{font-size:clamp(54px,8vw,108px);text-transform:uppercase;margin-top:6px}
+.band .wkn{flex:none;font:700 clamp(80px,11vw,150px)/.8 var(--num);opacity:.95}
+@media(max-width:640px){.band .wkn{display:none}}
+.style{display:inline-block;margin-top:16px;background:var(--wka);color:var(--wkat,var(--navy));font:800 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.wbody{background:#f4f7fc;padding:clamp(26px,4vw,48px) 0 clamp(36px,5vw,64px)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+@media(max-width:880px){.cols{grid-template-columns:minmax(0,1fr)}}
+.notes{background:#fff;padding:clamp(18px,2.5vw,28px);border-top:6px solid var(--wk);box-shadow:0 10px 30px -22px rgba(9,23,44,.5);align-self:start}
+.notes>p:first-child{font-size:17px;color:var(--ink);margin-top:0}
+.notes h3{font:800 22px/1.05 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.notes h3::before{content:"";width:14px;height:14px;background:var(--wk);transform:skewX(-18deg)}
+.notes ul,.notes ol{margin:0;padding-left:20px}
+.notes li{margin:4px 0}
+.notes li::marker{color:var(--wk)}
+.notes .src{color:var(--mute);font-size:14px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{gap:10px 12px}
+.tabs button{--bg:#fff;--bd:var(--line);min-height:44px;padding:8px 18px;color:var(--navy);font-size:15px}
+.tabs button[aria-pressed=true]{--bg:var(--navy);--bd:var(--navy);color:#fff}
+.tabs button.rec::after{content:"★";margin-left:6px;color:var(--gold2)}
+.tabs button[aria-pressed=true].rec::after{color:var(--gold)}
+.stage{margin-top:14px;background:#fff;padding:clamp(18px,3vw,32px);min-height:380px;box-shadow:0 10px 30px -22px rgba(9,23,44,.5);border-left:6px solid var(--wk)}
+.stage .q{font:600 clamp(20px,2.5vw,26px)/1.3 Inter,sans-serif;color:var(--navy)}
+.stage .hint{color:var(--mute);font:700 13px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 12px}
+.stage h3{font-size:34px!important;text-transform:uppercase}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt,.chip{min-height:48px;border:2px solid var(--line);background:#fff;padding:12px 16px;text-align:left;color:var(--ink);transition:border-color .15s,background .15s}
+.opt:hover,.chip:hover{border-color:var(--wk)}
+.opt.right,.chip.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong,.chip.wrong{background:var(--badbg);border-color:var(--bad)}
+.chip.sel{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);background:var(--sky)}
+.chip.gone{visibility:hidden}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.fb{margin-top:14px;padding:12px 16px;display:none;border-left:5px solid}
+.fb.on{display:block}
+.fb.ok{background:var(--okbg);color:#0f4d2c;border-color:var(--ok)}
+.fb.no{background:var(--badbg);color:#7a1a14;border-color:var(--bad)}
+input[type=text]{width:100%;font:inherit;font-size:17px;min-height:50px;padding:10px 14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input[type=text]:focus{border-color:var(--wk)}
+.card{margin-top:8px}
+.card .face{width:100%;min-height:230px;border:0;display:grid;place-items:center;text-align:center;padding:28px;font:800 clamp(26px,3.4vw,38px)/1.1 var(--cond);text-transform:uppercase;color:var(--navy);background:var(--sky);position:relative;overflow:hidden}
+.card .face::after{content:"";position:absolute;right:28px;top:-20px;bottom:-20px;width:12px;background:var(--wk);transform:skewX(-20deg);opacity:.5}
+.card .face.back{background:linear-gradient(135deg,var(--wk),var(--wkd));color:var(--wkt)}
+.card .face.back::after{background:var(--wka);opacity:.9}
+.mcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.mcols div{display:flex;flex-direction:column;gap:8px}
+.seq{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.seq .chip{display:flex;gap:12px;align-items:center}
+.seq .n{font:700 22px/1 var(--num);color:var(--wk);min-width:26px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.score{font:700 96px/.85 var(--num);color:var(--navy);margin:4px 0 8px}
+.prog{color:var(--mute);font-size:14px}
+.lockmsg{display:grid;place-items:center;text-align:center;min-height:320px;color:var(--mute)}
+.lockmsg h3{color:var(--navy);margin-bottom:8px}
+
+/* ---------- library: the board's award panel ---------- */
+#misc{color:#fff;background:radial-gradient(1300px 900px at 72% 30%,#262A33 0%,#0B0C10 60%,#050608 100%);padding:clamp(40px,6vw,80px) 0}
+#misc .sec-head h2{color:#fff}
+#misc .sec-head .kick{color:var(--gold2)}
+#misc .sec-head p{color:#b7bfcf}
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lib{grid-template-columns:minmax(0,1fr)}}
+.topic{position:relative;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(201,162,78,.55);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+.topic::before,.topic::after{content:"";position:absolute;width:12px;height:12px;background:var(--gold2);transform:rotate(45deg)}
+.topic::before{left:-6px;top:-6px}.topic::after{right:-6px;bottom:-6px}
+.topic h3{font-size:28px;text-transform:uppercase;color:#fff}
+.topic h3 small{display:block;font:800 12px/1 var(--cond);letter-spacing:.24em;color:var(--gold2);margin-bottom:8px}
+.topic ul{margin:0;padding-left:18px;color:#d5dae4;font-size:15px}
+.topic li{margin:4px 0}
+.topic li::marker{color:var(--gold2)}
+.topic .row{margin-top:auto;padding-top:10px}
+.topic .btn{--bg:var(--gold2);--bd:var(--gold2);color:#111}
+.topic .btn.ghost{--bg:transparent;--bd:rgba(255,255,255,.45);color:#fff}
+.refs{margin-top:28px;padding:24px;border-top:4px solid var(--gold2);background:rgba(255,255,255,.04)}
+.refs h3{font-size:30px;text-transform:uppercase}
+.refs ul{margin:12px 0 0;padding-left:18px;color:#d5dae4}
+.refs li{margin:6px 0}
+.refs a{color:var(--gold)}
+#miscStage{margin-top:20px;display:none}
+#miscStage.on{display:block}
+#miscStage .stage{--wk:#C9A24E;--wkd:#8f6d2c;--wkt:#111;--wka:#fff4cc;color:var(--ink)}
+
+/* ---------- masthead with tabs: tucks away while you read, back when you need it ---------- */
+body{padding-top:62px}
+.mh{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(9,23,44,.96);backdrop-filter:blur(8px);border-bottom:3px solid var(--gold);transition:transform .28s ease;color:#fff}
+.mh.mh-hidden{transform:translateY(calc(-100% - 4px))}
+.mh-in{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px);display:flex;align-items:center;gap:18px;height:59px}
+.mh-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;flex:none}
+.mh-brand img{width:36px;height:36px}
+.mh-brand b{font:900 20px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
+.mh-brand small{display:block;font:700 10px/1.2 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mh-tabs{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-left:auto;align-self:stretch}
+.mh-tabs a{flex:none}
+.mh-tabs::-webkit-scrollbar{display:none}
+.mh-tabs a{display:flex;align-items:center;gap:8px;padding:0 14px;color:#cfd9ee;text-decoration:none;font:800 15px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-3px}
+.mh-tabs a:hover{color:#fff}
+.mh-tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--gold)}
+.mh-tabs .wkno{font:inherit;color:var(--gold)}
+.mh-tabs .badge{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;font:800 12px/1 Inter,sans-serif;letter-spacing:0;margin-left:2px}
+.mh-tabs .badge[hidden]{display:none}
+.badge.ok{background:#22a35a;color:#fff}.badge.todo{background:#e5383b;color:#fff}
+.mh .kbtn{color:#cfd9ee;margin-left:4px;flex:none}
+.mh-edge{position:fixed;inset:0 0 auto 0;height:4px;background:var(--gold);z-index:49;opacity:0;transition:opacity .2s;pointer-events:none}
+.mh-edge.on{opacity:.9}
+.mh-tabs i{font-style:normal}.mh-tabs .s{display:none}
+@media(max-width:1080px){.mh-tabs .l{display:none}.mh-tabs .s{display:inline}.mh .kbtn{display:none}}
+@media(max-width:760px){.mh-brand span{display:none}.mh .kbtn{display:none}.mh-in{gap:10px}.mh-tabs a{padding:0 9px;font-size:14px;letter-spacing:.08em}}
+@media(max-width:520px){.mh-tabs a[data-go=home]{display:none}}
+@media(max-width:420px){.mh-in{gap:6px;padding:0 10px}.mh-brand img{width:30px;height:30px}.mh-tabs a{padding:0 7px;font-size:13px;letter-spacing:.04em}}
+.scroll-btns{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:40}
+.scroll-btn{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,198,39,.75);background:radial-gradient(circle at 35% 30%,#1d4a86,var(--navy) 70%);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(9,23,44,.75);transition:transform .15s,box-shadow .15s}
+.scroll-btn svg{width:18px;height:18px}.scroll-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(9,23,44,.8)}
+.scroll-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[data-view][hidden]{display:none!important}
+[id]{scroll-margin-top:70px}
+.hero-grid{min-height:min(600px,82vh)}
+/* ---------- layout refresh ---------- */
+.modes{display:flex;flex-wrap:wrap;gap:10px 26px;background:#fff;padding:12px 16px;box-shadow:0 10px 30px -22px rgba(9,23,44,.5)}
+.modes .mg{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.modes .mg>span{font:800 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.modes .mg>div{display:flex;flex-wrap:wrap;gap:6px 10px}
+.tabs button{min-height:40px;padding:6px 14px;font-size:14px}
+@media(max-width:600px){.modes{gap:10px}.modes .mg{width:100%}.modes .mg>span{width:100%}}
+.cols{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;align-items:start}
+.ngrid .wide{grid-column:1/-1}
+.jump{background:none;border:0;color:var(--wk);font:700 13px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.ntools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.ntools button{background:none;border:0;color:var(--wk);font:700 13px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.nset{border-top:1px solid var(--line)}
+.nset>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;font:800 19px/1.1 var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.nset>summary::-webkit-details-marker{display:none}
+.nset>summary::before{content:"";width:12px;height:12px;flex:none;background:var(--wk);transform:skewX(-18deg)}
+.nset>summary small{margin-left:auto;font:700 12px/1 Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+.nset>summary::after{content:"+";font:700 20px/1 var(--num);color:var(--wk);width:16px;text-align:center}
+.nset[open]>summary::after{content:"–"}
+.nset>:not(summary){margin-bottom:12px}
+/* animated flyby, you-are-here jet, celebration */
+.flyby{position:absolute;left:0;top:16%;width:100%;height:120px;pointer-events:none;z-index:0;overflow:hidden}
+.flyby .form{position:absolute;left:-260px;top:0;width:240px;height:110px;animation:fly 16s linear infinite}
+.flyby .form svg{position:absolute;width:44px;height:44px;transform:rotate(90deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.flyby .form i{position:absolute;height:3px;width:200px;right:36px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));border-radius:3px}
+@keyframes fly{0%{transform:translateX(0) translateY(10px)}100%{transform:translateX(calc(100vw + 520px)) translateY(-26px)}}
+.here{position:absolute;right:12px;top:10px;width:30px;height:30px;color:#fff;animation:bob 2.4s ease-in-out infinite;z-index:1}
+.lvl.locked .here{display:none}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.cele{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(9,23,44,.55);cursor:pointer;animation:fadein .2s}
+@keyframes fadein{from{opacity:0}}
+.cele .msg{position:relative;z-index:2;background:linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;border-top:6px solid var(--gold);padding:28px 34px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);max-width:90vw}
+.cele .msg b{display:block;font:900 clamp(40px,7vw,72px)/.9 var(--cond);text-transform:uppercase;color:var(--gold)}
+.cele .msg span{display:block;margin-top:10px;font-size:17px;color:#dbe4f5}
+.cele .jets{position:absolute;left:-30vw;top:22%;width:30vw;height:120px;animation:celefly 2.2s cubic-bezier(.3,.1,.3,1) forwards}
+.cele .jets svg{position:absolute;width:56px;height:56px;transform:rotate(90deg)}
+.cele .jets i{position:absolute;height:4px;right:46px;width:40vw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8))}
+@keyframes celefly{to{transform:translateX(170vw) translateY(-60px)}}
+.cele .cf{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.streak{display:inline-flex;align-items:center;gap:8px;font:800 14px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);padding:8px 12px}
+.streak svg{width:18px;height:18px;color:var(--gold)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tile{min-height:42px;padding:8px 12px;border:2px solid var(--line);background:#fff;font:600 16px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.tile:hover{border-color:var(--wk)}.tile.used{visibility:hidden}
+.built{min-height:56px;padding:10px;background:var(--sky);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.built .tile{border-color:var(--wk)}
+@media (prefers-reduced-motion:reduce){.flyby,.here,.cele .jets,.cele .cf{display:none}}
+/* ---------- quizlet-style study ---------- */
+.lbars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.lbars div{background:var(--sky);padding:8px 10px;font-size:13px;color:var(--mute)}
+.lbars b{display:block;font:700 26px/1 var(--num);color:var(--navy)}
+.lbars div:nth-child(2) b{color:#b26b00}.lbars div:nth-child(3) b{color:var(--ok)}
+mark.miss{background:#ffe08a;color:#3d2a00;padding:0 3px}
+.ov{margin:10px 0 0;padding-left:26px;font-size:17px;line-height:1.7}
+.ov li::marker{color:var(--wk);font-weight:700}
+.focus{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.focus span{background:#ffe08a;color:#3d2a00;padding:4px 8px;font-weight:600;font-size:14px}
+.focus span small{opacity:.7;margin-left:4px}
+.sort{margin-top:10px}.sort .btn{flex:1}
+.sort #still{--bg:#fff4e0;--bd:#f0b45a;color:#7a4a00}.sort #know{--bg:var(--okbg);--bd:var(--ok);color:#0f4d2c}
+/* ---------- study guide ---------- */
+#guide{background:#f4f7fc;padding:clamp(36px,5vw,64px) 0}
+.gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.gtools input{flex:1 1 280px;min-height:50px;font:inherit;font-size:17px;padding:10px 14px;border:2px solid var(--line);background:#fff}
+.gtools input:focus{border-color:var(--blue);outline:none}
+.gsec{background:#fff;margin-top:14px;box-shadow:0 10px 30px -22px rgba(9,23,44,.5);border-top:5px solid var(--navy)}
+.gsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;font:900 26px/1 var(--cond);text-transform:uppercase;color:var(--navy)}
+.gsec>summary::-webkit-details-marker{display:none}
+.gsec>summary small{margin-left:auto;font:700 13px/1 Inter,sans-serif;text-transform:none;color:var(--mute)}
+.gsec>summary::after{content:"+";font:700 24px/1 var(--num);color:var(--blue);width:18px;text-align:center}
+.gsec[open]>summary::after{content:"–"}
+.gin{padding:0 20px 20px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gcard{background:var(--sky);padding:14px 16px}
+.gcard h4{margin:0 0 8px;font:800 17px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.gcard ul,.gcard ol{margin:0;padding-left:18px}.gcard li{margin:3px 0}
+.gtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.stanza{margin:0 0 12px;padding-left:12px;border-left:3px solid var(--gold)}.stanza p{margin:2px 0}
+.gt{width:100%;border-collapse:collapse;font-size:15px}
+.gt caption{text-align:left;font:800 16px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);padding:4px 0 6px}
+.gt th,.gt td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt th{width:42%;font-weight:600;color:var(--ink)}
+.gtables{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+mark.hit{background:#ffe08a;color:inherit;padding:0 1px}
+[data-gi].gone{display:none!important}
+@media print{
+ body{padding-top:0;background:#fff}
+ .mh,.mh-edge,.scroll-btns,.ticker,.gtools,#gcount,footer,dialog,.cele{display:none!important}
+ #guide{padding:0;background:#fff}.gsec{box-shadow:none;break-inside:avoid-page;border-top:3px solid #000}
+ .gsec>summary::after{content:""}.gcard{background:#f2f2f2}
+ a{color:inherit;text-decoration:none}
+}
+/* ---------- timeline ---------- */
+#timeline{background:var(--sky);background-image:radial-gradient(rgba(11,29,63,.07) 1.5px,transparent 1.6px);background-size:22px 22px;padding:clamp(36px,5vw,64px) 0}
+.tlbar{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:38px;padding:6px 14px;border:2px solid var(--line);background:#fff;color:var(--navy);font:800 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips button i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--cc)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:118px;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--navy2))}
+.tl .dec{position:relative;margin:26px 0 10px;padding-left:142px;font:900 32px/1 var(--cond);color:var(--navy);text-transform:uppercase;scroll-margin-top:80px}
+.tl .dec::before{content:"";position:absolute;left:110px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid var(--navy)}
+.tl .ev{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:38px;margin:0 0 12px;align-items:start}
+.tl .ev .dt{text-align:right;font:700 18px/1.15 var(--num);color:var(--navy);padding-top:14px}
+.tl .ev .dt b{display:block;font-size:26px}
+.tl .ev::before{content:"";position:absolute;left:113px;top:18px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--cc)}
+.tl .card{background:#fff;padding:12px 16px;border-left:5px solid var(--cc);box-shadow:0 8px 22px -18px rgba(9,23,44,.6)}
+.tl .card small{display:block;font:800 11px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--cc);margin-bottom:5px;filter:brightness(.8)}
+.tl .ev.bday .card{background:linear-gradient(135deg,#fff8dc,#fff);border-left-width:8px}
+.tl .ev.bday .card small::after{content:"  ★ birthday";color:#b8860b}
+@media(max-width:600px){.tl::before{left:14px}.tl .dec{padding-left:40px;font-size:26px}.tl .dec::before{left:6px}.tl .ev{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:40px}.tl .ev .dt{text-align:left;padding-top:0}.tl .ev .dt b{display:inline;font-size:20px;margin-right:6px}.tl .ev::before{left:9px;top:4px}}
+.tg{min-height:40px;padding:6px 14px;border:2px solid var(--line);background:#fff;color:var(--navy);font:800 14px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.clues{margin:10px 0 0;padding-left:0;list-style:none;counter-reset:cl}
+.clues li{counter-increment:cl;background:var(--sky);padding:10px 14px 10px 46px;margin:6px 0;position:relative}
+.clues li::before{content:counter(cl);position:absolute;left:12px;top:9px;width:24px;height:24px;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 14px/1 var(--num)}
+/* ---------- shortcuts ---------- */
+.opts{counter-reset:o}.opts .opt{counter-increment:o;position:relative;padding-left:46px}
+.opts .opt::before{content:counter(o);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;font:700 14px/1 var(--num);background:var(--sky);color:var(--navy)}
+.opts .opt.img{padding-left:16px}.opts .opt.img::before{top:12px;transform:none}
+kbd{display:inline-block;min-width:22px;padding:2px 6px;border:1px solid #c3cde0;border-bottom-width:3px;background:#fff;font:600 12px/1.3 Inter,sans-serif;color:var(--navy);text-align:center}
+.keyhint{color:var(--mute);font-size:13px;margin:12px 0 0}
+.cbar{height:5px;background:var(--sky);margin:0 0 10px}.cbar i{display:block;height:100%;background:var(--wk)}
+.kbtn{margin-left:auto;background:none;border:0;color:var(--mute);font:600 13px/1 Inter,sans-serif;display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:0 4px}
+#keys{border:0;padding:0;max-width:min(560px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#keys::backdrop{background:rgba(9,23,44,.6)}
+#keys .kh{background:linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;padding:18px 22px}
+#keys .kh h2{font-size:34px;text-transform:uppercase}
+#keys table{width:100%;border-collapse:collapse;font-size:15px}#keys td{padding:9px 22px;border-bottom:1px solid var(--line)}#keys td:first-child{white-space:nowrap;width:40%}
+#keys .kf{padding:14px 22px;display:flex;justify-content:flex-end}
+/* ---------- pictures, people cards, test ---------- */
+.pic{display:grid;place-items:center;background:var(--sky);padding:18px;margin:6px 0 10px;min-height:170px}
+.pic svg,.pic img{width:auto;max-width:min(260px,80%);height:auto;max-height:170px;display:block;margin:0 auto}
+.pic{background:#fff;border:1px solid var(--line)}
+.pic .cap{font:800 20px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-top:10px;text-align:center}
+.opt.img{display:grid;place-items:center;min-height:120px;background:#fff}
+.opt.img svg,.opt.img img{max-width:140px;max-height:96px;width:auto;height:auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0 4px}
+.ins{background:var(--sky);padding:10px 8px 8px;text-align:center;font-size:13px;line-height:1.25}
+.ins{background:#fff;border:1px solid var(--line)}
+.ins svg,.ins img{display:block;margin:0 auto;max-width:100%;height:70px;width:auto;object-fit:contain}
+.ins b{display:block;font:800 15px/1.1 var(--cond);text-transform:uppercase;color:var(--navy);margin-top:6px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0}
+.person{background:#fff;border:1px solid var(--line);border-top:5px solid var(--wk);padding:12px}
+.person svg,.person img{display:block;height:46px;width:auto;max-width:100%}
+.person{padding:0;overflow:hidden}.person .pbody{padding:10px 12px 12px}
+.person img.face{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;max-width:none;display:block}
+.person .rk{height:34px;margin-top:2px}.person .rk svg,.person .rk img{height:34px}
+.pic img.face{max-height:260px;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.opt.img img.face{max-height:120px}
+.person small{display:block;font:800 12px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.person b{display:block;font:800 18px/1.1 var(--cond);color:var(--navy);margin-top:3px}
+.tfbtn{display:flex;gap:10px;margin-top:16px}
+.timer{font:700 54px/1 var(--num);color:var(--navy)}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--wk);margin:0 4px}
+#test{background:linear-gradient(135deg,var(--deep),var(--navy2));color:#fff;padding:clamp(40px,6vw,72px) 0}
+#test .sec-head h2{color:#fff}#test .sec-head .kick{color:var(--gold)}#test .sec-head p{color:#c8d4ec}
+#test .stage{--wk:#FFC627;--wkd:#C9A24E;--wkt:#0B1D3F;--wka:#0B1D3F;color:var(--ink)}
+.tstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.tstats div{background:var(--sky);padding:14px}.tstats b{display:block;font:700 40px/1 var(--num);color:var(--navy)}
+.bd{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.bd td,.bd th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}.bd th{font:800 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mini svg,.mini img{width:auto;max-width:56px;height:30px;vertical-align:middle}
+.songs label{display:flex;gap:10px;align-items:center;margin:6px 0;color:#d5dae4}.songs input{width:20px;height:20px;accent-color:var(--gold2)}
+@media(max-width:560px){.tstats{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#b9c4da;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer img{width:52px;height:52px}
+footer p{margin:4px 0;max-width:90ch}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="mh" id="mh">
+ <div class="mh-in">
+  <a class="mh-brand" href="#home" data-go="home"><img src="crest.png" alt="" width="36" height="36"><span><small>AFROTC Det 607</small><b>Warrior Knowledge</b></span></a>
+  <nav class="mh-tabs" aria-label="Site sections">
+   <a href="#home" data-go="home">Home</a>
+   <a href="#week" data-go="week">Week <b class="wkno" id="tabWk">1</b><span class="badge" id="tabSt" hidden></span></a>
+   <a href="#guide" data-go="guide"><i class="l">Study guide</i><i class="s">Guide</i></a>
+   <a href="#timeline" data-go="timeline"><i class="l">Timeline</i><i class="s">Dates</i></a>
+   <a href="#test" data-go="test"><i class="l">Practice test</i><i class="s">Test</i><span class="badge ok" id="tabTest" title="Practice test passed" hidden>✓</span></a>
+   <a href="#library" data-go="library">Library</a>
+  </nav>
+  <button class="kbtn" type="button" data-keys aria-haspopup="dialog"><kbd>?</kbd> Shortcuts</button>
+ </div>
+</header>
+
+<header class="hero" data-view="home">
+ <div class="hero-grid lines">
+  <div class="flyby" aria-hidden="true"><div class="form"><i style="top:52px"></i><i style="top:18px;width:150px;right:84px"></i><i style="top:86px;width:150px;right:84px"></i><svg viewBox="0 0 100 90" style="right:0;top:31px"><path d="M50 0L56 30L90 52L90 60L57 50L56 72L68 82L68 88L50 84L32 88L32 82L44 72L43 50L10 60L10 52L44 30Z" fill="#e8eef9"/></svg><svg viewBox="0 0 100 90" style="right:48px;top:-3px"><path d="M50 0L56 30L90 52L90 60L57 50L56 72L68 82L68 88L50 84L32 88L32 82L44 72L43 50L10 60L10 52L44 30Z" fill="#cfd9ee"/></svg><svg viewBox="0 0 100 90" style="right:48px;top:65px"><path d="M50 0L56 30L90 52L90 60L57 50L56 72L68 82L68 88L50 84L32 88L32 82L44 72L43 50L10 60L10 52L44 30Z" fill="#cfd9ee"/></svg></div></div>
+  <div class="hero-l">
+   <div class="brand">
+    <img src="crest.png" alt="AFROTC Detachment 607 crest" width="76" height="76">
+    <div>
+     <span class="kick">AFROTC / Detachment 607</span>
+     <div class="schools" aria-label="Detachment 607 schools"><i style="--c:#0067B1">FSU</i><i style="--c:#024D36;--r:#FBBF16">Methodist</i><i style="--c:#1A1A1A;--r:#8D734A">UNCP</i><i style="--c:#F47725">Campbell</i><i style="--c:#161616;--r:#F3B723">FTCC</i></div>
+    </div>
+   </div>
+   <h1>Warrior <span>Knowledge.</span></h1>
+   <p class="sub">Six-week flight plan</p>
+   <p class="lede">Learn a little, recall it next week, keep reviewing it, then add more. Pass each week's checkpoint to open the next one.</p>
+   <div class="cta"><a class="btn gold" href="#week" id="goWeek">Start week 1</a><a class="btn line" href="#test" id="goTest">Practice test</a><a class="btn line" href="#library">Reference library</a></div>
+  </div>
+  <div class="hero-r lines" aria-live="polite">
+   <div>
+    <span class="kick">Weeks passed</span>
+    <div class="big" aria-hidden="true"><b id="pnum">0</b><span>/ 6</span></div>
+    <span class="sr" id="pct">0 of 6 weeks passed</span>
+   </div>
+   <div class="meter-bar"><i id="pbar"></i></div>
+   <div class="next"><span class="kick" id="nextKick">Up next</span><strong id="nextUp">Week 1: Foundations</strong></div>
+   <span class="streak" id="streak"></span>
+   <label class="staff"><input type="checkbox" id="staff"> Instructor view: open every week</label>
+  </div>
+ </div>
+ <div class="ticker" aria-label="Study tips">
+  <span class="tag">WK Tips</span>
+  <div class="roll"><div class="track" id="track"></div></div>
+ </div>
+</header>
+
+<section class="flight" aria-labelledby="fpTitle" data-view="home">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><span class="kick">Your progress</span><h2 id="fpTitle">The flight path</h2></div>
+   <p>Each week opens when you pass the one before it. Weeks 1 to 5 pass at 80%; the week 6 final passes at 90%.</p>
+  </div>
+  <div class="path" id="path" role="list"></div>
+  <div class="method" aria-label="How each week builds"><span>Introduce</span><span>Retrieve</span><span>Reinforce</span><span>Build</span></div>
+ </div>
+</section>
+
+<main id="week" aria-live="polite" data-view="week">
+ <div class="band lines">
+  <span class="wm" id="wm" aria-hidden="true">Flashcards</span>
+  <div class="wrap">
+   <div>
+    <span class="kick" id="wkLabel">Week 1 of 6</span>
+    <h2 id="wkTitle">Foundations</h2>
+    <span class="style" id="wkStyle">This week's style</span>
+   </div>
+   <div class="wkn" id="wkNum" aria-hidden="true">01</div>
+  </div>
+ </div>
+ <div class="wbody">
+  <div class="wrap cols">
+   <section class="notes" id="notes" aria-label="Study notes"></section>
+   <section aria-label="Practice" class="practice">
+    <div class="tabs modes" id="tabs" role="toolbar" aria-label="Practice mode"></div>
+    <div class="stage" id="stage"></div>
+   </section>
+  </div>
+ </div>
+</main>
+
+<section id="guide" aria-labelledby="guideTitle" data-view="guide">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><span class="kick">Everything in one place</span><h2 id="guideTitle">Study guide</h2></div>
+   <p>Every fact from all six weeks on one page, always open. Use it for a final review, or print it.</p>
+  </div>
+  <div class="gtools">
+   <label for="gq" class="sr">Search the study guide</label>
+   <input type="search" id="gq" placeholder="Search: a rank, a command, a word from the Creed…" autocomplete="off">
+   <button class="btn ghost" type="button" id="gall">Close all</button>
+   <button class="btn" type="button" id="gprint">Print or save as PDF</button>
+  </div>
+  <p class="prog" id="gcount" aria-live="polite"></p>
+  <div id="gbody"></div>
+ </div>
+</section>
+
+<section id="timeline" aria-labelledby="tlTitle" data-view="timeline">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><span class="kick">By date and year</span><h2 id="tlTitle">Timeline</h2></div>
+   <p>Air Force, Space Force and AFROTC history in order, from the first flight to today. Read it, then play the timeline games below.</p>
+  </div>
+  <div class="tlbar">
+   <div class="chips" id="tlcat" role="group" aria-label="Filter by topic"></div>
+   <div class="chips" id="tlera" role="group" aria-label="Jump to an era"></div>
+  </div>
+  <ol class="tl" id="tllist"></ol>
+  <div class="tlgames">
+   <div class="sec-head" style="margin:34px 0 14px"><div><span class="kick">Play</span><h2 style="font-size:clamp(32px,4vw,48px)">Timeline games</h2></div></div>
+   <div class="modes" id="tlmodes" role="toolbar" aria-label="Timeline game"><div class="mg"><div>
+    <button class="tg" data-g="order" aria-pressed="true">Put in order</button><button class="tg" data-g="year">What year?</button><button class="tg" data-g="what">What happened?</button><button class="tg" data-g="cards">Date flashcards</button><button class="tg" data-g="who">Who am I?</button>
+   </div></div></div>
+   <div class="stage" id="tlstage" style="--wk:#143B70;--wkd:#09172C;--wkt:#fff;--wka:#FFC627"></div>
+  </div>
+ </div>
+</section>
+
+<section id="test" aria-labelledby="testTitle" data-view="test">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><span class="kick">Test demo</span><h2 id="testTitle">Practice test</h2></div>
+   <p>A full mock Warrior Knowledge test from all six weeks, with picture questions. It is always open and never changes your week progress.</p>
+  </div>
+  <div style="display:flex;margin-bottom:-4px"><button class="kbtn" type="button" data-keys aria-haspopup="dialog" style="color:#c8d4ec"><kbd>?</kbd> Shortcuts</button></div><div class="stage" id="tstage"></div>
+ </div>
+</section>
+
+<section id="misc" aria-labelledby="libTitle" data-view="library">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><span class="kick">Always open</span><h2 id="libTitle">Reference library</h2></div>
+   <p>Topics from AFH 1 and the AFROTC curriculum that come up in class, LLAB and Field Training prep. Each one has a short quiz.</p>
+  </div>
+  <div class="lib" id="lib"></div>
+  <div id="miscStage"><div class="stage" id="mstage"></div></div>
+  <div class="refs songs">
+   <h3>Songs tracker</h3>
+   <p style="color:#d5dae4;margin:8px 0 4px">The Air Force Song has four verses: learn the first, then go for all four. Practice the words from the official Warrior Knowledge Guide or the official pages below, then check off what you can sing from memory.</p>
+   <ul style="margin:6px 0 10px;padding-left:18px;color:#d5dae4">
+    <li><a href="https://www.music.af.mil/Multimedia/AF-Recordings/Air-Force-Song">The U.S. Air Force Song</a>: the Air Force Bands' official page</li>
+    <li><a href="https://www.dvidshub.net/video/964356/official-united-states-air-force-song-lyric-video">Official Air Force Song lyric video</a> (DVIDS)</li>
+    <li><a href="https://www.music.af.mil/spaceforcesong">Semper Supra, the Space Force Song</a>: official audio for personal listening</li>
+    <li><a href="https://www.spaceforce.mil/News/Article/3163735/space-force-reveals-official-song-semper-supra/">Space Force reveals its official song</a> (spaceforce.mil)</li>
+   </ul>
+   <div id="songs"></div>
+  </div>
+  <div class="refs">
+   <h3>AFI and handbook resources</h3>
+   <ul>
+    <li><a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/afh1/afh1.pdf">AFH 1, Airman</a>: history, heritage, leadership and Warrior Knowledge</li>
+    <li><a href="https://static.e-publishing.af.mil/production/1/ussf/publication/spfh1-1/spfh1-1.pdf">SPFH 1-1</a>: Space Force knowledge for Guardians</li>
+    <li><a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafi36-2903/dafi36-2903.pdf">DAFI 36-2903, Dress and Appearance</a></li>
+    <li><a href="https://static.e-publishing.af.mil/production/1/af_a1/publication/dafpam34-1203/dafpam34-1203.pdf">DAFPAM 34-1203, Drill and Ceremonies</a></li>
+    <li>AFROTCI 36-2011 Vol 3, Cadet Operations, and AFI 34-1201, Protocol: in the detachment's AFIs, Policies and Guidance folder</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<dialog id="keys" aria-labelledby="keysTitle">
+ <div class="kh"><span class="kick">Move faster</span><h2 id="keysTitle">Keyboard shortcuts</h2></div>
+ <table>
+  <tr><td><kbd>Space</kbd> or <kbd>Enter</kbd></td><td>Flip a flashcard</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next flashcard</td></tr>
+  <tr><td><kbd>S</kbd></td><td>Shuffle the flashcards</td></tr>
+  <tr><td><kbd>1</kbd> / <kbd>2</kbd> on a card</td><td>Still learning / Know it</td></tr>
+  <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>Pick an answer</td></tr>
+  <tr><td><kbd>T</kbd> <kbd>F</kbd></td><td>True or false</td></tr>
+  <tr><td><kbd>Enter</kbd> or <kbd>→</kbd></td><td>Next question, after you answer</td></tr>
+  <tr><td><kbd>H</kbd></td><td>First-letter hint on typing questions (before you click into the box)</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Reveal the list in Name them all</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close a celebration or this list</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous or next practice mode</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next week</td></tr>
+  <tr><td><kbd>P</kbd></td><td>Jump to the practice test</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>6</kbd></td><td>Home, Week, Study guide, Timeline, Practice test, Library</td></tr>
+  <tr><td><kbd>/</kbd></td><td>Search the study guide</td></tr>
+  <tr><td><kbd>?</kbd></td><td>Show this list</td></tr>
+ </table>
+ <p class="keyhint" style="padding:0 22px">On a phone: tap a flashcard to flip it, swipe right for Know it and left for Still learning.</p>
+ <div class="kf"><button class="btn" type="button" id="keysClose">Close</button></div>
+</dialog>
+
+<footer>
+ <div class="wrap">
+  <img src="crest.png" alt="" width="52" height="52">
+  <div>
+   <p>Content follows the Det 607 Warrior Knowledge Guide (updated 28 Aug 2026). Names in the chain of command change: check the current guide with Cadre. The Air Force and Space Force songs are in the guide; practice them there. Progress is saved in this browser only.</p>
+   <p>A cadet-made study aid, not an official U.S. Air Force, Space Force or AFROTC website. Questions or fixes: <a href="mailto:tristan.oliveros.dev@gmail.com">tristan.oliveros.dev@gmail.com</a>.</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const W=[
+ {t:"Foundations",style:"Flashcards and multiple choice",rec:["learn","choose"],pass:80,
+  intro:"Start with what you say and what you stand for. Say each one out loud until it comes without thinking.",
+  sets:[
+   {n:"7 basic responses",items:[
+    ["You agree or answer yes","Yes, Sir/Ma'am"],["You answer no","No, Sir/Ma'am"],["You are asked why something went wrong","No excuse, Sir/Ma'am"],["You want to ask something","Sir/Ma'am, may I ask a question?"],["You want to add information","Sir/Ma'am, may I make a statement?"],["You did not understand what was said","Sir/Ma'am, I do not understand"],["You do not know the answer","Sir/Ma'am, I do not know"]]},
+   {n:"Air Force core values",items:[["Air Force core value 1","Integrity First"],["Air Force core value 2","Service Before Self"],["Air Force core value 3","Excellence In All We Do"]],ord:true},
+   {n:"Space Force core values",items:[["Character…","above all"],["Connection…","toward unity"],["Commitment…","to mastery"],["Courage…","to be bold"]],ord:true},
+   {n:"Cadet honor code",items:[["Cadet Honor Code","We will not lie, steal, or cheat, nor tolerate among us anyone who does"]]}
+  ]},
+ {t:"Mission statements",style:"Matching",rec:["match"],pass:80,
+  intro:"Who does what. Match each organization to its mission, and keep last week's responses and values fresh.",
+  sets:[
+   {n:"Mission statements",items:[
+    ["Air Force mission","To fly, fight, and win… airpower, anytime, anywhere"],["Space Force mission","Secure our Nation's interests in, from, and to space"],["Holm Center mission","We build leaders"],["AFROTC mission","Develop Air and Space Force leaders of character whom we expect to fight and win our Nation's wars"],["AFROTC Field Training mission","Train and evaluate cadets in AF institutional competencies preparing them for the Professional Officer Course"]]}
+  ]},
+ {t:"Rank structure",style:"Put in order",rec:["order","match"],pass:80,
+  intro:"Learn rank from the bottom up, then the pay grade and abbreviation of each. Officer ranks are the same names in both services.",
+  sets:[
+   {n:"Air Force enlisted",ord:true,items:[["E-1","Airman Basic (AB)"],["E-2","Airman (Amn)"],["E-3","Airman First Class (A1C)"],["E-4","Senior Airman (SrA)"],["E-5","Staff Sergeant (SSgt)"],["E-6","Technical Sergeant (TSgt)"],["E-7","Master Sergeant (MSgt)"],["E-8","Senior Master Sergeant (SMSgt)"],["E-9","Chief Master Sergeant (CMSgt)"]]},
+   {n:"Officers (Air Force and Space Force)",ord:true,items:[["O-1","Second Lieutenant (2d Lt)"],["O-2","First Lieutenant (1st Lt)"],["O-3","Captain (Capt)"],["O-4","Major (Maj)"],["O-5","Lieutenant Colonel (Lt Col)"],["O-6","Colonel (Col)"],["O-7","Brigadier General (Brig Gen)"],["O-8","Major General (Maj Gen)"],["O-9","Lieutenant General (Lt Gen)"],["O-10","General (Gen)"]]},
+   {n:"Space Force enlisted",ord:true,items:[["E-1 (USSF)","Specialist 1 (Spc1)"],["E-2 (USSF)","Specialist 2 (Spc2)"],["E-3 (USSF)","Specialist 3 (Spc3)"],["E-4 (USSF)","Specialist 4 (Spc4)"],["E-5 (USSF)","Sergeant (Sgt)"],["E-6 (USSF)","Technical Sergeant (TSgt)"],["E-7 (USSF)","Master Sergeant (MSgt)"],["E-8 (USSF)","Senior Master Sergeant (SMSgt)"],["E-9 (USSF)","Chief Master Sergeant (CMSgt)"]]},
+   {n:"Officer insignia",items:[["One gold bar","Second Lieutenant"],["One silver bar","First Lieutenant"],["Two silver bars","Captain"],["Gold oak leaf","Major"],["Silver oak leaf","Lieutenant Colonel"],["Silver eagle","Colonel"],["One star","Brigadier General"],["Two stars","Major General"],["Three stars","Lieutenant General"],["Four stars","General"]]}
+  ]},
+ {t:"Commands and bases",style:"Typing from memory",rec:["type","match"],pass:80,
+  intro:"Where each major command is headquartered. Type the base from memory; the first letter is there if you need it.",
+  sets:[
+   {n:"USAF major commands",items:[
+    ["Air Mobility Command (AMC)","Scott AFB, Illinois"],["Air Combat Command (ACC)","Joint Base Langley-Eustis, Virginia"],["Air Education and Training Command (AETC)","Joint Base San Antonio-Randolph, Texas"],["Air Force Special Operations Command (AFSOC)","Hurlburt Field, Florida"],["US Air Forces in Europe and Air Forces Africa (USAFE-AFAFRICA)","Ramstein AB, Germany"],["Pacific Air Forces (PACAF)","Joint Base Pearl Harbor-Hickam, Hawaii"],["Air Force Materiel Command (AFMC)","Wright-Patterson AFB, Ohio"],["Air Force Reserve Command (AFRC)","Robins AFB, Georgia"],["Air Force Global Strike Command (AFGSC)","Barksdale AFB, Louisiana"]]},
+   {n:"USSF field commands",items:[["Space Operations Command (SpOC)","Peterson SFB, Colorado"],["Space Systems Command (SSC)","Los Angeles SFB, California"],["Space Training and Readiness Command (STARCOM)","Patrick SFB, Florida"]]}
+  ]},
+ {t:"Chain of command",style:"Listening",rec:["listen","order"],pass:80,
+  intro:"Hear the position, then answer with the name. Then put the chain in order from the President down to AFROTC.",
+  sets:[
+   {n:"Chain of command",ord:true,items:[
+    ["President","Honorable Donald J. Trump"],["Secretary of Defense","Honorable Pete Hegseth"],["Secretary of the Air Force","Honorable Troy E. Meink"],["Chairman of the Joint Chiefs of Staff","General John D. Caine"],["USAF Chief of Staff","General Kenneth S. Wilsbach"],["Chief of Space Operations","General Douglas Schiess"],["AETC Commander","Lt Gen Clark J. Quinn"],["Air University Commander","Maj Gen Nathan L. Owendoff"],["Holm Center Commander","Brig Gen Christopher T. Lay"],["AFROTC Commander","Col Michael G. Fleming"]]}
+  ]},
+ {t:"Creed and Code of Conduct",style:"Recite line by line",rec:["recite","order"],pass:90,
+  intro:"The longest pieces, word for word. Recite each line from the one before it. The checkpoint is a cumulative final across all six weeks.",
+  sets:[
+   {n:"The Airman's Creed",ord:true,rec:true,lines:["I am an American Airman.","I am a Warrior.","I have answered my Nation's call.","I am an American Airman.","My mission is to Fly, Fight, and Win.","I am faithful to a Proud Heritage,","A Tradition of Honor,","And a Legacy of Valor.","I am an American Airman.","Guardian of Freedom and Justice,","My Nation's Sword and Shield,","Its Sentry and Avenger.","I defend my Country with my Life.","I am an American Airman.","Wingman, Leader, Warrior.","I will never leave an Airman behind,","I will never falter,","And I will not fail."]},
+   {n:"Code of Conduct",ord:true,items:[
+    ["Article I","I am an American, fighting in the forces which guard my country and our way of life. I am prepared to give my life in their defense."],
+    ["Article II","I will never surrender of my own free will. If in command, I will never surrender the members of my command while they still have the means to resist."],
+    ["Article III","If I am captured, I will continue to resist by all means available. I will make every effort to escape and aid others to escape. I will accept neither parole nor special favors from the enemy."],
+    ["Article IV","If I become a prisoner of war, I will keep faith with my fellow prisoners. I will give no information nor take part in any action which might be harmful to my comrades. If I am senior, I will take command. If not, I will obey the lawful orders of those appointed over me and back them up in every way."],
+    ["Article V","When questioned, should I become a prisoner of war, I am required to give name, rank, service number, and date of birth. I will evade answering further questions to the utmost of my ability. I will make no oral or written statements disloyal to my country and its allies or harmful to their cause."],
+    ["Article VI","I will never forget that I am an American, fighting for freedom, responsible for my actions, and dedicated to the principles which made my country free. I will trust in my God and in the United States of America."]],
+    rec:true}
+  ]}
+];
+W[5].sets[1].lines=W[5].sets[1].items.flatMap(([a,t])=>t.split(/(?<=\.) /).map(s=>s));
+W[5].sets[0].items=W[5].sets[0].lines.map((l,i)=>["Line "+(i+1)+" of the Airman's Creed",l]);
+
+const M=[
+ {t:"Air Force history",notes:["17 Dec 1903: the Wright brothers' first powered flight, Kitty Hawk, NC","1 Aug 1907: Aeronautical Division, US Army Signal Corps","1941: the Tuskegee Airmen train as the first Black military aviators","18 Sep 1947: the US Air Force becomes a separate service","20 Dec 2019: the US Space Force is established","Firsts: Gen Carl A. Spaatz (Chief of Staff), W. Stuart Symington (Secretary), CMSAF Paul W. Airey"],
+  items:[["Wright brothers' first powered flight","17 Dec 1903"],["Aeronautical Division, US Army Signal Corps","1 Aug 1907"],["Air Force becomes a separate service","18 Sep 1947"],["Space Force established","20 Dec 2019"],["First Air Force Chief of Staff","Gen Carl A. Spaatz"],["First Secretary of the Air Force","W. Stuart Symington"],["First Chief Master Sergeant of the Air Force","Paul W. Airey"]]},
+ {t:"Leadership styles",notes:["Full Range Leadership: laissez-faire, management by exception, contingent reward, transformational","Transformational's four I's: idealized influence, inspirational motivation, intellectual stimulation, individualized consideration","Lewin's styles: authoritarian, participative, delegative","Situational leadership: telling, selling, participating, delegating, chosen by the follower's readiness"],
+  items:[["Avoids decisions and is absent when needed","Laissez-faire"],["Steps in only when standards are not met","Management by exception"],["Sets goals and rewards people for meeting them","Contingent reward"],["Inspires people to go beyond their own interests","Transformational"],["Leader as a role model people trust","Idealized influence"],["Coaches each person to their own needs","Individualized consideration"],["Leader decides alone and directs","Authoritarian"],["Leader decides with input from the team","Participative"]]},
+ {t:"Team stages (Tuckman)",notes:["Forming: polite, unsure, looking to the leader","Storming: conflict over roles and ideas","Norming: shared rules and trust form","Performing: the team works on its own toward the goal","Adjourning: the team finishes and breaks up (added in 1977)"],
+  items:[["Members are polite, unsure and look to the leader","Forming"],["Conflict over roles, ideas and leadership","Storming"],["The team agrees on rules and builds trust","Norming"],["The team works well on its own toward the goal","Performing"],["The task is done and the team breaks up","Adjourning"]],ord:true},
+ {t:"Comprehensive Airman Fitness",notes:["Four domains of a resilient Airman: mental, physical, social and spiritual","Wingman: look out for each other, on and off duty"],
+  items:[["Resilience, focus and coping with stress","Mental"],["Exercise, nutrition, sleep and readiness","Physical"],["Healthy relationships and support networks","Social"],["Purpose, core values and beliefs","Spiritual"]]},
+ {t:"Drill basics",notes:["Most commands have two parts: the preparatory command and the command of execution, as in \"Forward, MARCH\"","Attention is the basic military position","From DAFPAM 34-1203, Drill and Ceremonies"],
+  items:[["\"Forward\" in \"Forward, MARCH\"","Preparatory command"],["\"MARCH\" in \"Forward, MARCH\"","Command of execution"],["The basic military position","Attention"],["Publication for drill and ceremonies","DAFPAM 34-1203"]]},
+ {t:"Our heritage",notes:["Holm Center: named for Maj Gen Jeanne M. Holm, the first woman in the Air Force promoted to brigadier general (1971)","Maj Robert H. Lawrence Jr.: the first Black astronaut, selected in 1967; namesake of Det 607's Arnold Air Society squadron"],
+  items:[["Namesake of the Holm Center","Maj Gen Jeanne M. Holm"],["First Black astronaut, Det 607 AAS namesake","Maj Robert H. Lawrence Jr."],["Year Robert H. Lawrence Jr. was selected as an astronaut","1967"]]}
+];
+
+/* ---------- the Airman's Creed, verse by verse ---------- */
+const CREED=[
+ ["I am an American Airman.","I am a Warrior.","I have answered my Nation's call."],
+ ["I am an American Airman.","My mission is to Fly, Fight, and Win.","I am faithful to a Proud Heritage,","A Tradition of Honor,","And a Legacy of Valor."],
+ ["I am an American Airman.","Guardian of Freedom and Justice,","My Nation's Sword and Shield,","Its Sentry and Avenger.","I defend my Country with my Life."],
+ ["I am an American Airman.","Wingman, Leader, Warrior.","I will never leave an Airman behind,","I will never falter,","And I will not fail."]];
+const creedItems=(lines,label)=>lines.map((l,i)=>[i?"Next line after: "+lines[i-1]:"First line of the Airman's Creed",l]);
+function creedSet(k){const lines=CREED.slice(0,k).flat();return {n:k==1?"Airman's Creed: verse 1":k==4?"Airman's Creed: all four verses":"Airman's Creed: verses 1 to "+k,ord:true,rec:true,lines,items:creedItems(lines)}}
+function verseSet(k){return {n:"Airman's Creed: verse "+k+" only",rec:true,noNote:true,lines:CREED[k-1],items:creedItems(CREED[k-1]).slice(1)}}
+W[0].sets.unshift(creedSet(1));
+W[1].sets.unshift(verseSet(2),creedSet(2));
+W[2].sets.unshift(verseSet(3),creedSet(3));
+W[3].sets.unshift(verseSet(4),creedSet(4));
+W[0].style="Flashcards and recite";W[0].rec=["learn","recite"];
+W[0].intro="Start with what you say and what you stand for, and the first verse of the Airman's Creed. Each week adds the next verse until you can say all four.";
+for(const i of [1,2,3])W[i].rec=[...W[i].rec,"recite"];
+for(const x of W)x.rec=["adapt",...x.rec];
+W[5].t="Code of Conduct and final";
+
+const SILV="#B9C2CC";
+const svgw=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const OFF=["Second Lieutenant","First Lieutenant","Captain","Major","Lieutenant Colonel","Colonel","Brigadier General","Major General","Lieutenant General","General"];
+const ENL=[null,"Airman Basic","Airman","Airman First Class","Senior Airman","Staff Sergeant","Technical Sergeant","Master Sergeant","Senior Master Sergeant","Chief Master Sergeant"];
+/* official insignia, cut from the charts in the Det 607 Warrior Knowledge Guide */
+const img=(f,alt)=>`<img src="insignia/${f}.png" alt="${alt}" aria-label="${alt}" loading="lazy">`;
+const OFFD=["Gold bar","Silver bar","Two silver bars connected","Gold oak leaf","Silver oak leaf","Silver eagle","One silver star","Two silver stars in line","Three silver stars in line","Four silver stars in line"];
+const ENLD=[null,null,"Chevron of one stripe","Chevron of two stripes","Chevron of three stripes","Chevron of four stripes","Chevron of five stripes","Chevron of six stripes, one inverted","Chevron of seven stripes, two inverted","Chevron of eight stripes, three inverted"];
+const SFN=["Specialist 1","Specialist 2","Specialist 3","Specialist 4","Sergeant","Technical Sergeant","Master Sergeant","Senior Master Sergeant","Chief Master Sergeant"];
+const POCN=["Cadet Second Lieutenant","Cadet First Lieutenant","Cadet Captain","Cadet Major","Cadet Lieutenant Colonel","Cadet Colonel"];
+const officer=g=>img("af-o"+g,OFFD[g-1]);
+const RANKPICS=[...OFF.map((a,i)=>({q:"Which rank wears this insignia?",a,svg:officer(i+1),s:"Officer insignia (pictures)"})),
+ ...ENL.slice(2).map((a,i)=>({q:"Which Air Force rank wears these stripes?",a,svg:img("af-e"+(i+2),ENLD[i+2]),s:"Air Force enlisted (pictures)"})),
+ ...SFN.map((a,i)=>({q:"Which Space Force rank wears this insignia?",a,svg:img("sf-e"+(i+1),"Space Force enlisted insignia "+(i+1)+" of 9"),s:"Space Force enlisted (pictures)"})),
+ ...POCN.map((a,i)=>({q:"Which AFROTC cadet rank wears this OCP insignia?",a,svg:img("poc-"+(i+1),"Cadet rank insignia "+(i+1)+" of 6"),s:"AFROTC POC cadet ranks (pictures)"}))];
+const civ=svgw(120,60,`<rect x="6" y="10" width="108" height="40" rx="20" fill="#e1eaf8" stroke="#9fb0cc"/><text x="60" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#0B1D3F">CIVILIAN</text>`,"civilian leader");
+const rankSvg=n=>/^General\b/.test(n)?officer(10):/^Lt Gen/.test(n)?officer(9):/^Maj\.? Gen/.test(n)?officer(8):/^Brig\.? Gen/.test(n)?officer(7):/^Col\.? /.test(n)?officer(6):civ;
+const chainSet=W[4].sets.find(x=>x.n=="Chain of command");
+const PHOTO={"President":"president","Secretary of Defense":"secdef","Secretary of the Air Force":"secaf","Chairman of the Joint Chiefs of Staff":"cjcs","USAF Chief of Staff":"csaf","Chief of Space Operations":"cso","AETC Commander":"aetc","Air University Commander":"au","Holm Center Commander":"holm","AFROTC Commander":"afrotc"};
+const PEOPLE=chainSet.items.map(([pos,name])=>({pos,name,svg:rankSvg(name),photo:PHOTO[pos]?`<img class="face" src="photos/leaders/${PHOTO[pos]}.jpg" alt="Official portrait" loading="lazy">`:""}));
+const FACEPICS=PEOPLE.filter(p=>p.photo).map(p=>({q:"Who is this?",a:p.name,svg:p.photo,s:"Chain of command (photos)"}));
+const POSPICS=PEOPLE.filter(p=>p.photo).map(p=>({q:"What position does this leader hold?",a:p.pos,svg:p.photo,s:"Chain of command positions (photos)"}));
+const CHAINPICS=PEOPLE.map(p=>({q:"Who holds this position?",cap:p.pos,a:p.name,svg:p.svg,s:"Chain of command (pictures)"}));
+W[2].sets.push({n:"AFROTC POC cadet ranks",ord:true,items:[["Cadet Second Lieutenant","C/2d Lt"],["Cadet First Lieutenant","C/1st Lt"],["Cadet Captain","C/Capt"],["Cadet Major","C/Maj"],["Cadet Lieutenant Colonel","C/Lt Col"],["Cadet Colonel","C/Col"]]});
+W[2].pics=RANKPICS;W[4].pics=[...CHAINPICS,...FACEPICS,...POSPICS];
+W[2].gallery=true;W[4].people=true;
+const picsUpTo=w=>W.slice(0,w+1).flatMap(x=>x.pics||[]);
+
+/* ---------- "name them all" lists ---------- */
+const setOf=(w,n)=>W[w].sets.find(x=>x.n==n);
+const LISTS=[
+ {w:0,n:"What are the 7 basic responses?",vals:setOf(0,"7 basic responses").items.map(x=>x[1])},
+ {w:0,n:"What are the 3 Air Force core values?",vals:setOf(0,"Air Force core values").items.map(x=>x[1])},
+ {w:0,n:"What are the 4 Space Force core values?",vals:setOf(0,"Space Force core values").items.map(x=>x[0].replace("…","")+" "+x[1]),alt:setOf(0,"Space Force core values").items.map(x=>x[0].replace("…",""))},
+ {w:0,n:"Say verse 1 of the Airman's Creed",vals:CREED[0],self:true,ord:true},
+ {w:1,n:"Name all 5 mission statements and whose they are",vals:setOf(1,"Mission statements").items.map(x=>x[0]+": "+x[1]),self:true},
+ {w:1,n:"Say verses 1 and 2 of the Airman's Creed",vals:CREED.slice(0,2).flat(),self:true,ord:true},
+ {w:2,n:"Name all 10 officer ranks, lowest first",vals:OFF,ord:true},
+ {w:2,n:"Name all 9 Air Force enlisted ranks, lowest first",vals:ENL.slice(1),ord:true},
+ {w:2,n:"Name all 9 Space Force enlisted ranks, lowest first",vals:setOf(2,"Space Force enlisted").items.map(x=>x[1].replace(/ \(.*\)/,"")),ord:true},
+ {w:2,n:"Name all 6 AFROTC POC cadet ranks, lowest first",vals:POCN,ord:true},
+ {w:3,n:"Name all 9 USAF major commands",vals:setOf(3,"USAF major commands").items.map(x=>x[0]),alt:setOf(3,"USAF major commands").items.map(x=>(x[0].match(/\(([^)]+)\)/)||[,""])[1])},
+ {w:3,n:"Name all 3 USSF field commands",vals:setOf(3,"USSF field commands").items.map(x=>x[0]),alt:setOf(3,"USSF field commands").items.map(x=>(x[0].match(/\(([^)]+)\)/)||[,""])[1])},
+ {w:3,n:"Say all four verses of the Airman's Creed",vals:CREED.flat(),self:true,ord:true},
+ {w:4,n:"Name the whole chain of command, President to AFROTC/CC",vals:PEOPLE.map(p=>p.pos+": "+p.name),self:true,ord:true},
+ {w:5,n:"Say all 6 articles of the Code of Conduct",vals:setOf(5,"Code of Conduct").items.map(x=>x[0]+". "+x[1]),self:true,ord:true},
+ {w:5,n:"Say the whole Airman's Creed",vals:CREED.flat(),self:true,ord:true}
+];
+const listsFor=w=>LISTS.filter(x=>x.w<=w);
+
+/* ---------- missions and visions beyond the guide (library only) ---------- */
+M.unshift({t:"Missions and visions",notes:["Air Force mission: to fly, fight, and win… airpower anytime, anywhere","Space Force mission: secure our Nation's interests in, from, and to space","AETC mission: recruit, train and educate Airmen to deliver airpower for America","Air University mission: educate and develop joint airpower warriors; vision: America's Airpower University","Air Force Accessions Center (AFAC) mission: inspire, recruit, and develop the next generation of Airmen and Guardians at speed and scale of need","Holm Center mission: we build leaders","AFROTC mission: develop Air and Space Force leaders of character whom we expect to fight and win our Nation's wars","Since Dec 2024 the Holm Center, and with it AFROTC, falls under AFAC"],
+ items:[["Air Force mission","To fly, fight, and win… airpower anytime, anywhere"],["Space Force mission","Secure our Nation's interests in, from, and to space"],["AETC mission","Recruit, train and educate Airmen to deliver airpower for America"],["Air University mission","Educate and develop joint airpower warriors"],["Air University vision","America's Airpower University"],["AFAC mission","Inspire, recruit, and develop the next generation of Airmen and Guardians"],["AFAC vision","One team ensuring the Department of the Air Force is the enduring first choice for America's top talent"],["Holm Center mission","We build leaders"],["Holm Center falls under","Air Force Accessions Center (AFAC)"]]});
+
+/* ---------- history timeline, organized by date ---------- */
+const TL=[
+ {d:"17 Dec 1903",y:1903,c:"Aviation",e:"The Wright brothers make the first powered flight at Kitty Hawk, North Carolina"},
+ {d:"1 Aug 1907",y:1907,c:"Air Force",e:"The Aeronautical Division of the U.S. Army Signal Corps is formed: the Air Force's earliest ancestor"},
+ {d:"1916",y:1916,c:"AFROTC",e:"The National Defense Act of 1916 establishes ROTC"},
+ {d:"1920",y:1920,c:"AFROTC",e:"The Army Reorganization Act creates ROTC units to train rated officers for the Air Corps"},
+ {d:"1926",y:1926,c:"Air Force",e:"The Air Corps Act creates the U.S. Army Air Corps"},
+ {d:"20 Jun 1941",y:1941,c:"Air Force",e:"The U.S. Army Air Forces is created"},
+ {d:"1941",y:1941.5,c:"Heritage",e:"The Tuskegee Airmen begin training as the first Black military aviators"},
+ {d:"Jan 1942",y:1942,c:"Air Force",e:"Flying Training Command is activated: today's AETC, the oldest major command"},
+ {d:"1946",y:1946,c:"AFROTC",e:"Air University is established at Maxwell Field, Alabama"},
+ {d:"20 Sep 1946",y:1946.7,c:"AFROTC",e:"Gen Dwight D. Eisenhower signs General Order No. 124, creating Army Air Forces ROTC units at 77 colleges"},
+ {d:"26 Jul 1947",y:1947.5,c:"Air Force",e:"President Truman signs the National Security Act of 1947 aboard the Sacred Cow, creating the Department of the Air Force"},
+ {d:"18 Sep 1947",y:1947.7,c:"Air Force",e:"Air Force birthday: W. Stuart Symington is sworn in as the first Secretary of the Air Force; the Air ROTC units become Air Force ROTC"},
+ {d:"26 Sep 1947",y:1947.73,c:"Air Force",e:"Gen Carl A. Spaatz becomes the first Air Force Chief of Staff"},
+ {d:"14 Oct 1947",y:1947.8,c:"Aviation",e:"Capt Chuck Yeager breaks the sound barrier in the Bell X-1"},
+ {d:"1964",y:1964,c:"AFROTC",e:"The ROTC Vitalization Act creates the two-year program and new scholarships"},
+ {d:"1967",y:1967,c:"Heritage",e:"Maj Robert H. Lawrence Jr. is selected as the first Black astronaut: namesake of Det 607's Arnold Air Society squadron"},
+ {d:"1969",y:1969,c:"AFROTC",e:"Women are admitted to the AFROTC senior program"},
+ {d:"1971",y:1971,c:"Heritage",e:"Jeanne M. Holm becomes the first woman in the Air Force promoted to brigadier general"},
+ {d:"1 Jul 1993",y:1993,c:"AFROTC",e:"Air Training Command and Air University merge to form AETC; AFROTC realigns under it"},
+ {d:"Jun 2008",y:2008,c:"AFROTC",e:"Air Force Officer Accession and Training Schools is renamed the Jeanne M. Holm Center"},
+ {d:"20 Dec 2019",y:2019,c:"Space Force",e:"Space Force birthday: the U.S. Space Force is established"},
+ {d:"2020",y:2020,c:"Space Force",e:"Space Force officers begin commissioning through AFROTC"},
+ {d:"20 Sep 2022",y:2022,c:"Space Force",e:"The Space Force unveils its official song, \"Semper Supra\""},
+ {d:"1 Dec 2024",y:2024,c:"AFROTC",e:"The Holm Center moves under the new Air Force Accessions Center"},
+ {d:"3 Sep 2026",y:2026.6,c:"Space Force",e:"Gen Douglas Schiess is sworn in as the third Chief of Space Operations"},
+ {d:"2026",y:2026.9,c:"AFROTC",e:"Air Force ROTC marks its 80th anniversary"}
+];
+const WHO=[
+ {a:"Gen Carl A. Spaatz",c:["I led strategic bombing in Europe in World War II","In September 1947 I became the first of my kind","I was the first Air Force Chief of Staff"]},
+ {a:"W. Stuart Symington",c:["I was a businessman, later a U.S. senator from Missouri","I was sworn in on 18 September 1947","I was the first Secretary of the Air Force"]},
+ {a:"Paul W. Airey",c:["I was a World War II prisoner of war","I was chosen in 1967 for a brand-new enlisted position","I was the first Chief Master Sergeant of the Air Force"]},
+ {a:"Maj Gen Jeanne M. Holm",c:["I directed Women in the Air Force","In 1971 I broke a barrier for women in uniform","The center that runs AFROTC is named for me"]},
+ {a:"Maj Robert H. Lawrence Jr.",c:["I was an Air Force test pilot with a Ph.D. in chemistry","I was selected for a space program in 1967","I was the first Black astronaut, and Det 607's AAS squadron carries my name"]},
+ {a:"The Wright brothers",c:["We built bicycles in Dayton, Ohio","In December 1903 we went to the Outer Banks","We made the first powered, controlled flight"]},
+ {a:"Capt Chuck Yeager",c:["I was a World War II ace","My aircraft was named Glamorous Glennis","In October 1947 I broke the sound barrier"]},
+ {a:"President Harry S. Truman",c:["I was the 33rd President","I signed a law aboard an aircraft called the Sacred Cow","That law, in July 1947, created the Department of the Air Force"]},
+ {a:"Gen Dwight D. Eisenhower",c:["I was Army Chief of Staff after World War II","On 20 September 1946 I signed General Order No. 124","That order created the Air ROTC units that became AFROTC"]},
+ {a:"The Tuskegee Airmen",c:["We trained in Alabama starting in 1941","We escorted bombers in World War II with red-tailed fighters","We were the first Black military aviators"]}
+];
+const TLITEMS=TL.map(t=>({q:t.e,a:t.d,s:"Timeline: "+t.c}));
+
+/* one board panel per week: colors and the big background word */
+const TH=[
+ {c:"#0067B1",d:"#003F73",t:"#fff",a:"#FFC627",wm:"Flashcards"},
+ {c:"#036046",d:"#012E20",t:"#fff",a:"#FBBF16",wm:"Matching"},
+ {c:"#F47725",d:"#C9550B",t:"#1E252B",a:"#1E252B",at:"#FFC627",wm:"In order"},
+ {c:"#8C1D40",d:"#4A0E22",t:"#fff",a:"#FFC627",wm:"Type it"},
+ {c:"#143B70",d:"#09172C",t:"#fff",a:"#FFC627",wm:"Listen"},
+ {c:"#2A2620",d:"#08090C",t:"#fff",a:"#C9A24E",at:"#111",wm:"Recite"}
+];
+const thv=i=>`--wk:${TH[i].c};--wkd:${TH[i].d};--wkt:${TH[i].t};--wka:${TH[i].a};--wkat:${TH[i].at||"#0B1D3F"}`;
+const TIPS=["Say each answer out loud before you flip the card","Integrity First. Service Before Self. Excellence In All We Do.","Checkpoints mix in earlier weeks, so keep reviewing","Officer rank names are the same in the Air Force and Space Force","18 Sep 1947: the Air Force becomes a separate service","20 Dec 2019: the Space Force is established","Stuck on a typed answer? Use the first-letter hint","Your progress saves in this browser","Instructors can open every week from the panel above","Practice the songs from the official Warrior Knowledge Guide","New: picture questions for rank insignia and the chain of command","Take the practice test any time: it never changes your progress","Press ? for keyboard shortcuts: Space flips a card, 1 to 4 picks an answer","Missed a question? It waits for you in Review misses until you get it right","Build the line: tap the words of the Creed in order"];
+{const t=TIPS.map(x=>`<span>${x}</span>`).join("");document.getElementById("track").innerHTML=t+`<span aria-hidden="true" style="display:contents">${TIPS.map(x=>`<span aria-hidden="true">${x}</span>`).join("")}</span>`}
+const KEY="wk607-v1";let touched=false;addEventListener("pointerdown",()=>touched=true,true);addEventListener("keydown",()=>touched=true,true);
+let S={best:{},staff:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\([^)]*\)/g," ").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]};
+const sim=(a,b)=>{a=norm(a);b=norm(b);const L=Math.max(a.length,b.length)||1;return 1-lev(a,b)/L};
+const items=w=>W[w].sets.flatMap(s=>s.items.map(([q,a])=>({q,a,s:s.n})));
+const passed=w=>(S.best[w]||0)>=W[w].pass;
+const open=w=>S.staff||w==0||passed(w-1);
+let cur=0;for(let i=0;i<6;i++)if(open(i))cur=i;
+let mode=null;
+const MODES={adapt:"Learn",build:"Build the line",review:"Review misses",all:"Name them all",learn:"Flashcards",choose:"Multiple choice",pics:"Pictures",match:"Matching",order:"Put in order",type:"Type it",fill:"Fill the blank",tf:"True or false",listen:"Listen",speed:"60-second sprint",recite:"Recite",check:"Checkpoint"};
+
+function badges(){$("tabWk").textContent=cur+1;const b=$("tabSt");const st=passed(cur)?"ok":open(cur)?"todo":"";b.className="badge "+st;b.textContent=st=="ok"?"✓":st=="todo"?"!":"";b.title=st=="ok"?"Week "+(cur+1)+" passed":st=="todo"?"Week "+(cur+1)+" checkpoint not passed yet":"";b.setAttribute("aria-label",b.title);b.hidden=!st;$("tabTest").hidden=!(S.test&&S.test.best>=80)}
+function path(){
+ const n=W.filter((_,i)=>passed(i)).length;
+ badges();$("pct").textContent=n+" of 6 weeks passed";$("pnum").textContent=n;$("pbar").style.width=(n/6*100)+"%";
+ const nx=W.findIndex((_,i)=>!passed(i));
+ if(nx<0){$("nextKick").textContent="Flight plan";$("nextUp").textContent="All six weeks passed";$("goWeek").textContent="Review the weeks"}
+ else{$("nextKick").textContent=open(nx)?"Up next":"Locked";$("nextUp").textContent="Week "+(nx+1)+": "+W[nx].t;$("goWeek").textContent=(S.best[nx]!=null||nx>0?"Continue":"Start")+" week "+(nx+1)}
+ $("path").innerHTML=W.map((w,i)=>{const st=passed(i)?"done":open(i)?"open":"locked";
+  const lab=passed(i)?"Passed · best "+S.best[i]+"%":open(i)?(S.best[i]!=null?"Best "+S.best[i]+"% · need "+w.pass+"%":"Open · need "+w.pass+"% to pass"):"Locked · pass week "+i+" first";
+  return `<button role="listitem" class="lvl ${st}${i==cur?" cur":""}" style="${thv(i)}" data-w="${i}" aria-label="Week ${i+1}, ${esc(w.t)}: ${esc(lab)}" ${st=="locked"?'aria-disabled="true"':""}>${i==cur?`<span class="here" title="You are here">${JET}</span>`:""}<span class="num" aria-hidden="true">0${i+1}</span><small>Week ${i+1}</small><strong>${esc(w.t)}</strong><span class="how">${esc(w.style)}</span><span class="st">${esc(lab)}</span></button>`}).join("");
+}
+function notes(){
+ const w=W[cur];
+ $("wkLabel").textContent="Week "+(cur+1)+" of 6";$("tabWk").textContent=cur+1;$("week").setAttribute("style",thv(cur));$("wm").textContent=TH[cur].wm;$("wkNum").textContent="0"+(cur+1);$("wkTitle").textContent=w.t;$("wkStyle").textContent=w.style;
+ let h=`<p>${esc(w.intro)}</p><div class="ntools"><span class="prog">Study notes</span><span style="display:flex;gap:18px"><button type="button" id="nall">Open all</button><button type="button" class="jump" id="jp">Go to practice</button></span></div><div class="ngrid">`;
+ const det=(name,count,body,openIt)=>`<details class="nset" ${openIt?"open":""}><summary>${esc(name)}<small>${count}</small></summary>${body}</details>`;
+ h+=w.sets.filter(s=>!s.noNote).map((s,idx)=>{
+  if(s.lines)return det(s.n,(s.n=="Code of Conduct"?s.items.length+" articles":s.lines.length+" lines"),(s.n=="Code of Conduct"?s.items.map(([a,t])=>`<p><b>${a}.</b> ${esc(t)}</p>`).join(""):`<ol>${s.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`),idx<3);
+  return det(s.n,s.items.length+(s.items.length==1?" item":" items"),`<ul>${s.items.map(([q,a])=>`<li><b>${esc(q)}:</b> ${esc(a)}</li>`).join("")}</ul>`,idx<3)}).join("");
+ if(w.gallery)h+=`<details class="nset wide" open><summary>See the insignia<small>${RANKPICS.length} pictures</small></summary>`+[...new Set(RANKPICS.map(x=>x.s))].map(g=>`<p class="prog" style="margin:14px 0 4px;font-weight:700">${esc(g.replace(" (pictures)",""))}</p><div class="gallery">${RANKPICS.filter(x=>x.s==g).map(x=>`<div class="ins">${x.svg}<b>${esc(x.a)}</b></div>`).join("")}</div>`).join("")+`<p class="src">Insignia from the charts in the Det 607 Warrior Knowledge Guide. E-1 Airman Basic wears no insignia.</p></details>`;
+ if(w.people)h+=`<details class="nset wide" open><summary>Who's who<small>${PEOPLE.length} people</small></summary><div class="people">${PEOPLE.map(p=>`<div class="person">${p.photo}<div class="pbody"><div class="rk">${p.svg}</div><small>${esc(p.pos)}</small><b>${esc(p.name)}</b></div></div>`).join("")}</div><p class="src">Official portraits. Biographies: <a href="https://www.af.mil/About-Us/Biographies/">af.mil/About-Us/Biographies</a>. When a leader changes, replace their photo in <code>photos/leaders/</code>.</p></details>`;
+ h+=`</div>`;
+ if(cur>0)h+=`<p class="src">Keep reviewing weeks 1 to ${cur}: the checkpoint mixes in earlier material.</p>`;
+ $("notes").innerHTML=h;
+ $("jp").onclick=()=>{const t=document.querySelector(".practice");scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})};
+ $("nall").onclick=()=>{const ds=[...$("notes").querySelectorAll("details")];const op=ds.some(d=>!d.open);ds.forEach(d=>d.open=op);$("nall").textContent=op?"Close all":"Open all"};
+}
+function tabs(){
+ const w=W[cur];const list=["adapt","learn","choose"];if(w.pics)list.push("pics");list.push("match");
+ if(w.sets.some(s=>s.ord))list.push("order");
+ list.push("type","fill","tf","listen","speed","all","build");if(missList().length)list.push("review");if(w.sets.some(s=>s.rec))list.push("recite");list.push("check");
+ if(!mode||!list.includes(mode))mode=w.rec[0];
+ const G=[["Learn",["adapt","learn","pics"]],["Quiz",["choose","tf","fill","type","listen"]],["Recall",["match","order","build","all","recite"]],["Challenge",["speed","review","check"]]];
+ const btn=m=>`<button data-m="${m}" aria-pressed="${m==mode}" class="${w.rec.includes(m)?"rec":""}">${MODES[m]}${m=="review"?` (${missList().length})`:""}</button>`;
+ $("tabs").innerHTML=G.map(([g,ms])=>{const b=ms.filter(m=>list.includes(m));return b.length?`<div class="mg"><span>${g}</span><div>${b.map(btn).join("")}</div></div>`:""}).join("");
+}
+function render(){path();$("tabWk").textContent=cur+1;if(!open(cur)){$("wkLabel").textContent="Week "+(cur+1)+" of 6";$("week").setAttribute("style",thv(cur));$("wm").textContent=TH[cur].wm;$("wkNum").textContent="0"+(cur+1);$("wkTitle").textContent=W[cur].t;$("wkStyle").textContent=W[cur].style;$("notes").innerHTML="";$("tabs").innerHTML="";$("stage").innerHTML=`<div class="lockmsg"><div><h3>Week ${cur+1} is locked</h3><p>Pass the week ${cur} checkpoint with ${W[cur-1].pass}% or more to open it.</p></div></div>`;return}notes();tabs();run(mode,$("stage"),items(cur),cur)}
+
+/* ---------- activities, reusable for weeks and the library ---------- */
+function opts(it,pool,k){const same=pool.filter(x=>x.s==it.s&&x.a!=it.a);const src=same.length>=k-1?same:pool.filter(x=>x.a!=it.a);const others=shuf(src.map(x=>x.a)).filter((v,i,a)=>a.indexOf(v)==i).slice(0,k-1);return shuf([it.a,...others])}
+function fb(el,ok,msg){el.className="fb on "+(ok?"ok":"no");el.innerHTML=msg}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}}
+
+function run(m,el,pool,w){
+ if(m=="learn")return learn(el,pool);
+ if(m=="choose")return quiz(el,pool,"choose",w);
+ if(m=="type")return quiz(el,pool,"type",w);
+ if(m=="listen")return quiz(el,pool,"listen",w);
+ if(m=="match")return match(el,pool);
+ if(m=="order")return order(el,w);
+ if(m=="recite")return recite(el,w);
+ if(m=="check")return check(el,w);
+ if(m=="pics")return quiz(el,W[w].pics,"pic",w,null,shuf(W[w].pics).slice(0,10).map(it=>({it,kind:RANKPICS.includes(it)&&Math.random()<.35?"picr":"pic"})));
+ if(m=="fill")return fill(el,pool,w);
+ if(m=="all")return nameAll(el,w);
+ if(m=="build")return buildLine(el,pool,w);
+ if(m=="adapt")return adapt(el,[...pool,...(W[w].pics||[])],w);
+ if(m=="review"){const ms=missList();if(!ms.length){el.innerHTML=`<p class="hint">Review misses</p><p>Nothing to review. Every question you miss lands here until you get it right.</p>`;return}
+  const pics=ms.filter(x=>x.svg),txt=ms.filter(x=>!x.svg);
+  return quiz(el,ms,"choose",w,null,shuf(ms).slice(0,10).map(it=>({it,kind:it.svg?"pic":"choose"})))}
+ if(m=="tf")return truefalse(el,pool);
+ if(m=="speed")return sprint(el,pool,w);
+}
+function learn(el,pool){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ let d=shuf(pool),i=0,back=false,know=0;const total=pool.length;const still=new Set();
+ const draw=()=>{
+  if(!d.length){el.innerHTML=`<p class="hint">Round done</p><div class="score">${know} / ${total}</div><p>cards you know.${still.size?` ${still.size} still learning.`:""}</p><div class="row">${still.size?`<button class="btn gold" id="again2">Study the ${still.size} still-learning card${still.size==1?"":"s"}</button>`:""}<button class="btn" id="restart">Start over with all ${total}</button></div>`;
+   if(Q("again2"))Q("again2").onclick=()=>learn(el,[...still]);Q("restart").onclick=()=>learn(el,pool);if(!still.size)celebrate("Deck done","You know every card.");return}
+  if(i>=d.length)i=0;const it=d[i];
+  el.innerHTML=`<p class="hint">${d.length} card${d.length==1?"":"s"} left · ${esc(it.s)}. Say the answer, then flip.</p><div class="cbar"><i style="width:${know/total*100}%"></i></div><p class="prog" style="margin:0 0 8px">Know ${know} of ${total}${still.size?` · still learning ${still.size}`:""}</p><div class="card"><button class="face ${back?"back":""}" id="flip" aria-label="Flip card">${esc(back?it.a:it.q)}</button></div><div class="row sort"><button class="btn" id="still">Still learning</button><button class="btn" id="know">Know it</button></div><div class="row"><button class="btn ghost" id="prev">Previous</button><button class="btn gold" id="fl">${back?"Show prompt":"Flip"}</button><button class="btn ghost" id="next">Skip</button><button class="btn ghost" id="sh">Shuffle</button></div><p class="keyhint"><kbd>Space</kbd> flip · <kbd>1</kbd> still learning · <kbd>2</kbd> know it · <kbd>←</kbd> <kbd>→</kbd> move · swipe on a phone</p>`;
+  const f=()=>{back=!back;draw()};Q("flip").onclick=f;Q("fl").onclick=f;
+  {let x0=null;const fc=Q("flip");fc.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});fc.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45){e.preventDefault();(dx>0?Q("know"):Q("still")).click()}})}
+  Q("know").onclick=()=>{d.splice(i,1);know++;still.delete(it);track(it,true);back=false;draw()};
+  Q("still").onclick=()=>{still.add(it);track(it,false);d.splice(i,1);d.splice(Math.min(i+3,d.length),0,it);if(d.length==1)i=0;back=false;draw()};
+  Q("prev").onclick=()=>{i=(i-1+d.length)%d.length;back=false;draw()};Q("next").onclick=()=>{i=(i+1)%d.length;back=false;draw()};Q("sh").onclick=()=>{d=shuf(d);i=0;back=false;draw()}};
+ draw();
+}
+function quiz(el,pool,kind,w,onDone,qs){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const lvl=w==null?0:w;const k=lvl==0?3:4;
+ const list=qs||shuf(pool).slice(0,Math.min(10,pool.length)).map(it=>({it,kind}));
+ let i=0,right=0;const log=[];
+ const strict=lvl>=5?.95:lvl>=3?.86:.82;
+ const next=()=>{
+  if(i>=list.length){const p=Math.round(right/list.length*100);if(onDone)return onDone(p,right,list.length,log);el.innerHTML=`<p class="hint">Practice round done</p><div class="score">${right} / ${list.length}</div><p>${p}% correct. Practice does not change your checkpoint score.</p><div class="row"><button class="btn" id="again">Go again</button></div>`;Q("again").onclick=()=>quiz(el,pool,kind,w);return}
+  const {it,kind:kd}=list[i];const long=it.a.length>60;
+  const head=`<p class="hint">Question ${i+1} of ${list.length} · ${esc(it.s||"")}</p>`;
+  if(kd=="picr"){
+   const set=pool.filter(x=>x.s==it.s&&x.svg);const others=shuf(set.filter(x=>x.a!=it.a)).slice(0,3);const four=shuf([it,...others]);
+   el.innerHTML=head+`<div class="q">Which insignia belongs to: ${esc(it.a)}?</div><div class="opts">${four.map(o=>`<button class="opt img" data-o="${esc(o.a)}" aria-label="${esc(o.svg.match(/aria-label="([^"]*)"/)[1])}">${o.svg}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ok=b.dataset.o==it.a;if(ok)right++;log.push({it,ok});track(it,ok);b.classList.add(ok?"right":"wrong");el.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o==it.a)x.classList.add("right")});fb(Q("fb"),ok,ok?"Correct.":"Not quite: the highlighted one is right.");Q("nx").hidden=false;Q("nx").focus()});
+  }else if(kd=="choose"||kd=="pic"){
+   el.innerHTML=head+(kd=="pic"?`<div class="pic"><div>${it.svg}${it.cap?`<div class="cap">${esc(it.cap)}</div>`:""}</div></div>`:"")+`<div class="q">${esc(it.q)}</div><div class="opts">${opts(it,pool,k).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ok=b.dataset.o==it.a;if(ok)right++;log.push({it,ok});track(it,ok);b.classList.add(ok?"right":"wrong");el.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o==it.a)x.classList.add("right")});fb(Q("fb"),ok,ok?"Correct.":"The answer is <b>"+esc(it.a)+"</b>.");Q("nx").hidden=false;Q("nx").focus()});
+  }else{
+   const listen=kd=="listen";
+   const hintBtn=lvl<5&&!long?`<button class="btn ghost" type="button" id="hint">First letter</button>`:"";
+   el.innerHTML=head+(listen?`<div class="row" style="margin-top:0"><button class="btn gold" id="play">▶ Play prompt</button><button class="btn ghost" id="show">Show prompt</button></div><div class="q" id="pq" hidden>${esc(it.q)}</div>`:`<div class="q">${esc(it.q)}</div>`)+
+    `<form id="tf" class="row"><label for="ans" class="hint" style="width:100%;margin:0">Type the answer${long?" (word for word)":""}</label><input type="text" id="ans" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check</button>${hintBtn}</form><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   if(listen){const p=()=>{if(!speak(it.q)){Q("pq").hidden=false}};Q("play").onclick=p;Q("show").onclick=()=>{Q("pq").hidden=false};if(touched)setTimeout(()=>{try{speak(it.q)}catch(e){}},50)}
+   if(Q("hint"))Q("hint").onclick=()=>{const a=Q("ans");if(!a.value)a.value=it.a.charAt(0);a.focus()};
+   Q("tf").onsubmit=e=>{e.preventDefault();if(el.dataset.done)return;const v=Q("ans").value.trim();if(!v)return;el.dataset.done=1;const r=sim(v,it.a);const ok=r>=strict||norm(v)==norm(it.a);if(ok)right++;log.push({it,ok});track(it,ok);
+    fb(Q("fb"),ok,ok?(norm(v)==norm(it.a)?"Correct.":"Correct, check the spelling: <b>"+esc(it.a)+"</b>"):"Not quite. The answer is <b>"+esc(it.a)+"</b>.");Q("nx").hidden=false;Q("nx").focus()};
+   setTimeout(()=>touched&&Q("ans")&&!listen&&Q("ans").focus(),30);
+  }
+  Q("nx").onclick=()=>{delete el.dataset.done;i++;next()};
+ };
+ delete el.dataset.done;next();
+}
+function diffWords(typed,exp){
+ const a=norm(typed).split(" ").filter(Boolean),E=exp.split(" "),b=E.map(x=>norm(x));
+ const m=a.length,n=b.length,T=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)T[i][j]=a[i]==b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;while(i<m&&j<n){if(a[i]==b[j]){hit[j]=true;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
+ return {html:E.map((x,k)=>hit[k]||!b[k]?esc(x):`<mark class="miss">${esc(x)}</mark>`).join(" "),missed:E.filter((x,k)=>!hit[k]&&b[k]).map(x=>x.replace(/[^\w'’-]/g,""))};
+}
+function adapt(el,pool,w){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ S.learn=S.learn||{};const st=S.learn[w]=S.learn[w]||{};const lvl=it=>st[mkey(it)]||0;
+ const bars=()=>{let n=0,l=0,m=0;pool.forEach(it=>{const v=lvl(it);v==0?n++:v==1?l++:m++});return `<div class="lbars"><div><b>${n}</b>Not studied</div><div><b>${l}</b>Learning</div><div><b>${m}</b>Mastered</div></div><div class="cbar"><i style="width:${m/pool.length*100}%"></i></div>`};
+ const left=pool.filter(it=>lvl(it)<2);
+ if(!left.length){el.innerHTML=`<p class="hint">Learn</p>${bars()}<p>You have mastered every item this week. Try the checkpoint.</p><div class="row"><button class="btn gold" id="ck">Go to the checkpoint</button><button class="btn ghost" id="reset">Start Learn over</button></div>`;
+  Q("reset").onclick=()=>{S.learn[w]={};save();adapt(el,pool,w)};Q("ck").onclick=()=>{mode="check";tabs();run("check",el,items(w),w)};return}
+ const round=[...shuf(left.filter(it=>lvl(it)==1)),...shuf(left.filter(it=>lvl(it)==0))].slice(0,7);
+ const queue=[...round],got=new Set();
+ const step=()=>{
+  if(!queue.length){const all=pool.every(it=>lvl(it)>=2);
+   el.innerHTML=`<p class="hint">Round done</p>${bars()}<ul style="margin:10px 0 0;padding-left:18px">${round.map(it=>`<li>${it.svg?`<span class="mini">${it.svg}</span> `:""}<b>${esc(it.cap||(it.svg?"Insignia":it.q))}</b>: ${esc(it.a)} <span class="prog">(${lvl(it)>=2?"mastered":"learning"})</span></li>`).join("")}</ul><div class="row"><button class="btn gold" id="cont">${all?"See results":"Continue to the next round"}</button></div>`;
+   Q("cont").onclick=()=>adapt(el,pool,w);if(all)celebrate("Mastered","Every item this week.");return}
+  const it=queue[0];const L=lvl(it);const typed=L>=1&&!it.svg&&it.a.length<=70;
+  const head=bars()+`<p class="hint">Round: ${got.size} of ${round.length} · ${typed?"Type the answer":"Choose the answer"}${L==1?" · second time":""}</p>`;
+  const answer=ok=>{const k=mkey(it);if(ok){st[k]=Math.min(2,L+1);got.add(it);queue.shift()}else{st[k]=0;queue.shift();queue.splice(Math.min(2,queue.length),0,it)}save();track(it,ok);Q("nx").hidden=false;Q("nx").focus()};
+  if(typed){
+   el.innerHTML=head+`<div class="q">${esc(it.q)}</div><form id="af" class="row"><label for="aa" class="hint" style="width:100%;margin:0">Type the answer</label><input type="text" id="aa" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check</button><button class="btn ghost" type="button" id="idk">Don't know</button></form><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   const done=(v)=>{if(el.dataset.done)return;el.dataset.done=1;const ok=v!=null&&(sim(v,it.a)>=.86||norm(v)==norm(it.a));const d=diffWords(v||"",it.a);fb(Q("fb"),ok,ok?"Correct."+(norm(v)!=norm(it.a)?" Check the spelling: "+d.html:""):"The answer is <b>"+d.html+"</b>. It will come back soon.");answer(ok)};
+   Q("af").onsubmit=e=>{e.preventDefault();const v=Q("aa").value.trim();if(v)done(v)};Q("idk").onclick=()=>done(null);
+   setTimeout(()=>touched&&Q("aa")&&Q("aa").focus(),30);
+  }else{
+   el.innerHTML=head+(it.svg?`<div class="pic"><div>${it.svg}${it.cap?`<div class="cap">${esc(it.cap)}</div>`:""}</div></div>`:"")+`<div class="q">${esc(it.q)}</div><div class="opts">${opts(it,pool,4).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ok=b.dataset.o==it.a;b.classList.add(ok?"right":"wrong");el.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o==it.a)x.classList.add("right")});fb(Q("fb"),ok,ok?"Correct. Next time you will type it.":"The answer is <b>"+esc(it.a)+"</b>. It will come back soon.");answer(ok)});
+  }
+  Q("nx").onclick=()=>{delete el.dataset.done;step()};
+ };
+ delete el.dataset.done;step();
+}
+function fill(el,pool,w){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const STOP=new Set("the and for with from that this into your their which what when will have been they them our are was not all any".split(" "));
+ const cand=shuf(pool.filter(x=>x.a.split(" ").length>=3)).slice(0,10);
+ if(!cand.length){el.innerHTML=`<p>No long answers this week. Try another mode.</p>`;return}
+ let i=0,right=0;
+ const next=()=>{
+  if(i>=cand.length){el.innerHTML=`<p class="hint">Fill the blank done</p><div class="score">${right} / ${cand.length}</div><div class="row"><button class="btn" id="again">Go again</button></div>`;Q("again").onclick=()=>fill(el,pool,w);return}
+  const it=cand[i];const words=it.a.split(" ");const idx=shuf(words.map((x,j)=>j).filter(j=>{const c=norm(words[j]);return c.length>=4&&!STOP.has(c)}))[0]??0;
+  const miss=words[idx];const shown=words.map((x,j)=>j==idx?'<span class="blank" aria-label="blank">&nbsp;</span>':esc(x)).join(" ");
+  el.innerHTML=`<p class="hint">Blank ${i+1} of ${cand.length} · ${esc(it.s)}</p><p class="prog">${esc(it.q)}</p><div class="q">${shown}</div><form id="ff" class="row"><label for="fw" class="hint" style="width:100%;margin:0">Type the missing word</label><input type="text" id="fw" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check</button></form><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+  Q("ff").onsubmit=e=>{e.preventDefault();if(el.dataset.done)return;const v=Q("fw").value.trim();if(!v)return;el.dataset.done=1;const ok=norm(v)==norm(miss)||sim(v,miss)>=.84;if(ok)right++;fb(Q("fb"),ok,(ok?"Correct. ":"Not quite. ")+"<b>"+esc(it.a)+"</b>");Q("nx").hidden=false;Q("nx").focus()};
+  Q("nx").onclick=()=>{delete el.dataset.done;i++;next()};setTimeout(()=>touched&&Q("fw")&&Q("fw").focus(),30);
+ };delete el.dataset.done;next();
+}
+function nameAll(el,w,pick){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const lists=listsFor(w);const cur=lists.filter(x=>x.w==w);const li=pick==null?lists.indexOf(cur[0]||lists[0]):pick;const L=lists[li];
+ const menu=`<label class="hint" for="lsel" style="display:block;margin:0 0 6px">Pick a list (this week's come first)</label><select id="lsel" style="width:100%;min-height:46px;font:inherit;padding:8px;border:2px solid var(--line)">${[...cur,...lists.filter(x=>x.w<w)].map(x=>`<option value="${lists.indexOf(x)}" ${lists.indexOf(x)==li?"selected":""}>${esc(x.n)}</option>`).join("")}</select>`;
+ if(L.self){
+  el.innerHTML=menu+`<div class="q" style="margin-top:16px">${esc(L.n)}</div><p>Say it out loud or write it on paper first, then reveal and check yourself.</p><div class="row"><button class="btn gold" id="rv">Reveal</button></div><div id="ans"></div>`;
+  Q("rv").onclick=()=>{Q("ans").innerHTML=`<${L.ord?"ol":"ul"} style="margin-top:14px">${L.vals.map(v=>`<li>${esc(v)}</li>`).join("")}</${L.ord?"ol":"ul"}><div class="row"><button class="btn" id="gotit">I got it all</button><button class="btn ghost" id="again">Not yet, go again</button></div><div class="fb" id="fb"></div>`;
+   Q("gotit").onclick=()=>fb(Q("fb"),true,"Nice. Try the next list, or come back tomorrow to make it stick.");Q("again").onclick=()=>nameAll(el,w,li)};
+ }else{
+  el.innerHTML=menu+`<div class="q" style="margin-top:16px">${esc(L.n)}</div><p class="hint">${L.ord?"Type them in order":"Any order is fine"}. Spelling can be a little off.</p><form id="lf"><div style="display:grid;gap:8px;margin-top:8px">${L.vals.map((v,i)=>`<label style="display:flex;gap:10px;align-items:center"><span class="n" style="font:700 22px/1 var(--num);color:var(--wk);min-width:28px">${i+1}</span><input type="text" data-i="${i}" autocomplete="off" spellcheck="false" aria-label="Answer ${i+1}"></label>`).join("")}</div><div class="row"><button class="btn" type="submit">Check</button><button class="btn ghost" type="button" id="again">Clear</button></div></form><div class="fb" id="fb"></div>`;
+  Q("again").onclick=()=>nameAll(el,w,li);
+  Q("lf").onsubmit=e=>{e.preventDefault();const ins=[...el.querySelectorAll("#lf input")];const left=L.vals.map((v,i)=>i);let got=0;
+   const match=(t,i)=>t&&(sim(t,L.vals[i])>=.8||norm(t)==norm(L.vals[i])||(L.alt&&L.alt[i]&&norm(t)==norm(L.alt[i])));
+   ins.forEach((inp,k)=>{const t=inp.value.trim();let hit=-1;
+    if(L.ord){if(match(t,k))hit=k}else{hit=left.find(i=>match(t,i))??-1}
+    if(hit>=0){got++;left.splice(left.indexOf(hit),1);inp.style.borderColor="var(--ok)";inp.style.background="var(--okbg)"}else{inp.style.borderColor="var(--bad)";inp.style.background=t?"var(--badbg)":"#fff"}});
+   const miss=L.ord?L.vals.filter((v,i)=>!match(ins[i].value.trim(),i)):left.map(i=>L.vals[i]);
+   fb(Q("fb"),got==L.vals.length,`${got} of ${L.vals.length}.`+(miss.length?` ${L.ord?"Check these spots":"Missing"}: <b>${miss.map(esc).join("</b>; <b>")}</b>.`:" All of them."))};
+  setTimeout(()=>touched&&el.querySelector("#lf input")&&el.querySelector("#lf input").focus(),30);
+ }
+ Q("lsel").onchange=e=>nameAll(el,w,+e.target.value);
+}
+function buildLine(el,pool,w){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const cand=shuf(pool.filter(x=>{const n=x.a.split(" ").length;return n>=4&&n<=16})).slice(0,8);
+ if(!cand.length){el.innerHTML=`<p>No lines to build this week. Try another mode.</p>`;return}
+ let i=0,right=0;
+ const next=()=>{
+  if(i>=cand.length){el.innerHTML=`<p class="hint">Build the line done</p><div class="score">${right} / ${cand.length}</div><div class="row"><button class="btn" id="again">Go again</button></div>`;Q("again").onclick=()=>buildLine(el,pool,w);return}
+  const it=cand[i];const words=it.a.split(" ");const order=shuf(words.map((t,j)=>({t,j})));let pick=[];
+  const draw=()=>{el.innerHTML=`<p class="hint">Line ${i+1} of ${cand.length} · ${esc(it.s)}</p><p class="prog">${esc(it.q)}</p><div class="built" aria-live="polite">${pick.map((p,k)=>`<button class="tile" data-back="${k}">${esc(p.t)}</button>`).join("")||'<span class="prog">Tap the words in order</span>'}</div><div class="tiles">${order.map((p,k)=>`<button class="tile ${pick.includes(p)?"used":""}" data-k="${k}">${esc(p.t)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="ck" ${pick.length<words.length?"disabled":""}>Check</button><button class="btn ghost" id="clr">Clear</button><button class="btn" id="nx" hidden>Next</button></div>`;
+   el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const p=order[+b.dataset.k];if(!pick.includes(p)){pick.push(p);draw()}});
+   el.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.back,1);draw()});
+   Q("clr").onclick=()=>{pick=[];draw()};
+   Q("ck").onclick=()=>{const ok=pick.map(p=>p.t).join(" ")==it.a;if(ok)right++;track(it,ok);fb(Q("fb"),ok,(ok?"Correct. ":"Not quite. ")+"<b>"+esc(it.a)+"</b>");Q("ck").hidden=true;Q("clr").hidden=true;Q("nx").hidden=false;Q("nx").focus()};
+   Q("nx").onclick=()=>{i++;next()}};
+  draw();
+ };next();
+}
+function truefalse(el,pool){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const list=shuf(pool).slice(0,Math.min(10,pool.length));let i=0,right=0;
+ const next=()=>{
+  if(i>=list.length){el.innerHTML=`<p class="hint">True or false done</p><div class="score">${right} / ${list.length}</div><div class="row"><button class="btn" id="again">Go again</button></div>`;Q("again").onclick=()=>truefalse(el,pool);return}
+  const it=list[i];const same=pool.filter(x=>x.s==it.s&&x.a!=it.a);const truth=!same.length||Math.random()<.5;const shown=truth?it.a:shuf(same)[0].a;
+  el.innerHTML=`<p class="hint">Statement ${i+1} of ${list.length} · ${esc(it.s)}</p><div class="q">${esc(it.q)}</div><p style="font-size:19px;margin:10px 0 0">→ <b>${esc(shown)}</b></p><div class="tfbtn"><button class="btn" data-v="1">True</button><button class="btn ghost" data-v="0">False</button></div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+  el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ok=(b.dataset.v=="1")==truth;if(ok)right++;fb(Q("fb"),ok,(ok?"Correct. ":"Not quite. ")+(truth?"That is right.":"The answer is <b>"+esc(it.a)+"</b>."));Q("nx").hidden=false;Q("nx").focus()});
+  Q("nx").onclick=()=>{delete el.dataset.done;i++;next()};
+ };delete el.dataset.done;next();
+}
+let sprintT=null;
+function sprint(el,pool,w){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ clearInterval(sprintT);let left=60,right=0,tries=0;S.speed=S.speed||{};
+ el.innerHTML=`<p class="hint">60-second sprint</p><p>Answer as many multiple-choice questions as you can in one minute.</p><div class="row"><button class="btn gold" id="go">Start</button></div><p class="prog">Best this week: ${S.speed[w]??"none yet"}</p>`;
+ Q("go").onclick=()=>{
+  const draw=()=>{const it=shuf(pool)[0];el.innerHTML=`<div class="row" style="margin-top:0;justify-content:space-between"><div class="timer" id="tm">${left}</div><div class="prog">${right} right of ${tries}</div></div><div class="q">${esc(it.q)}</div><div class="opts">${opts(it,pool,4).map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{tries++;if(b.dataset.o==it.a)right++;draw()})};
+  const end=()=>{clearInterval(sprintT);const best=Math.max(S.speed[w]||0,right);S.speed[w]=best;save();el.innerHTML=`<p class="hint">Time</p><div class="score">${right}</div><p>right answers out of ${tries} tried. Best this week: ${best}.</p><div class="row"><button class="btn" id="again">Sprint again</button></div>`;Q("again").onclick=()=>sprint(el,pool,w)};
+  draw();sprintT=setInterval(()=>{left--;const t=Q("tm");if(t)t.textContent=left;if(left<=0)end()},1000);
+ };
+}
+
+/* ---------- practice test (test demo) ---------- */
+function practiceTest(){
+ const el=$("tstage");clearInterval(sprintT);S.test=S.test||{};
+ const all=W.flatMap((x,i)=>items(i).map(it=>({...it,w:i})));
+ el.innerHTML=`<p class="hint">Mock test</p><h3 style="font-size:30px;color:var(--navy)">30 questions · about 15 minutes</h3><p>Mixed from all six weeks: multiple choice, typing, listening and picture questions, plus lines of the Airman's Creed. Pass mark 80%.</p><p class="prog">${S.test.best!=null?"Your best: "+S.test.best+"%":"No attempts yet."}</p><div class="row"><button class="btn gold" id="tgo">Start the test</button></div>`;
+ $("tgo").onclick=()=>{
+  const pics=[...shuf(RANKPICS).slice(0,4),...shuf(CHAINPICS).slice(0,1),...shuf(FACEPICS).slice(0,2)].map(it=>({it,kind:RANKPICS.includes(it)&&Math.random()<.3?"picr":"pic"}));
+  const creed=shuf(items(5).filter(x=>/Creed/.test(x.s)||/Creed/.test(x.q))).slice(0,3);
+  const rest=[...shuf(TLITEMS).slice(0,2)];for(let i=0;i<6;i++)rest.push(...shuf(items(i).filter(x=>!/Creed/.test(x.s))).slice(0,i==5?2:4));
+  const kinds=["choose","choose","type","listen"];
+  const qs=shuf([...pics,...[...creed,...rest].slice(0,24).map(it=>({it,kind:it.a.length>60?"choose":kinds[Math.random()*kinds.length|0]}))]);
+  const pool=[...all,...RANKPICS,...CHAINPICS,...FACEPICS,...TLITEMS];const t0=Date.now();
+  quiz(el,pool,"choose",4,(p,r,t,log)=>{
+   const by={};for(const {it,ok} of log){const k=it.s||"Other";by[k]=by[k]||[0,0];by[k][1]++;if(ok)by[k][0]++}
+   const mins=Math.round((Date.now()-t0)/60000);if(p>=80)setTimeout(()=>celebrate(p+"%","Practice test passed."),150);S.test.best=Math.max(S.test.best||0,p);setTimeout(badges,0);S.test.last=p;save();
+   const rows=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[g,n]])=>`<tr><td>${esc(k)}</td><td>${g} / ${n}</td><td>${g==n?"Solid":g/n>=.5?"Review":"Study this"}</td></tr>`).join("");
+   const missed=log.filter(x=>!x.ok).map(({it})=>`<li>${it.svg?`<span class="mini">${it.svg}</span> `:""}<b>${esc(it.cap||(it.svg?"Insignia":it.q))}</b>: ${esc(it.a)}</li>`).join("");
+   el.innerHTML=`<p class="hint">Practice test result</p><div class="tstats"><div><b>${p}%</b>${p>=80?"Passed":"Below 80%"}</div><div><b>${r}/${t}</b>correct</div><div><b>${mins}</b>minute${mins==1?"":"s"}</div></div><table class="bd"><thead><tr><th>Topic</th><th>Score</th><th>Next step</th></tr></thead><tbody>${rows}</tbody></table>${missed?`<h3 style="font-size:22px;color:var(--navy);margin-top:18px">Review what you missed</h3><ul>${missed}</ul>`:""}<div class="row"><button class="btn gold" id="tagain">Take another test</button></div>`;
+   $("tagain").onclick=practiceTest;
+  },qs);
+ };
+}
+
+function match(el,pool){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const set=shuf(pool).slice(0,Math.min(6,pool.length));let L=null,done=0,miss=0,t0=0;
+ const left=shuf(set),right=shuf(set);
+ el.innerHTML=`<p class="hint">Tap a prompt, then its match. ${set.length} pairs.</p><div class="mcols"><div>${left.map((x,i)=>`<button class="chip" data-side="l" data-k="${esc(x.a)}">${esc(x.q)}</button>`).join("")}</div><div>${right.map(x=>`<button class="chip" data-side="r" data-k="${esc(x.a)}">${esc(x.a)}</button>`).join("")}</div></div><div class="fb" id="fb"></div><div class="row"><button class="btn ghost" id="again">New set</button></div>`;
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(!t0)t0=Date.now();if(b.classList.contains("gone"))return;
+  if(b.dataset.side=="l"){el.querySelectorAll('[data-side=l]').forEach(x=>x.classList.remove("sel"));L=b;b.classList.add("sel");return}
+  if(!L)return;
+  if(L.dataset.k==b.dataset.k){[L,b].forEach(x=>{x.classList.add("right");setTimeout(()=>x.classList.add("gone"),350)});L=null;done++;
+   if(done==set.length)fb(Q("fb"),true,`All matched in ${((Date.now()-t0)/1000).toFixed(1)} s with ${miss} miss${miss==1?"":"es"}.`)}
+  else{miss++;b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),500)}});
+ Q("again").onclick=()=>match(el,pool);
+}
+function order(el,w,setIdx){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const sets=(w==null?[]:W[w].sets).filter(s=>s.ord);if(!sets.length)return;
+ const si=setIdx==null?Math.random()*sets.length|0:setIdx;const s=sets[si];
+ const seq=(s.lines&&s.n!="Code of Conduct"?s.lines.map(l=>l):s.items.map(x=>x[1]));
+ let pick=[];const pool=shuf(seq.map((t,i)=>({t,i})));
+ const draw=()=>{el.innerHTML=`<p class="hint">${esc(s.n)}: tap the items in order, ${s.n.includes("enlisted")||s.n.includes("Officer")?"lowest rank first":s.n=="Chain of command"?"top to bottom":"first to last"}. Tap a placed item to take it back.</p>
+  <div class="row" style="margin-top:0">${sets.map((x,j)=>`<button class="btn ${j==si?"":"ghost"}" data-set="${j}">${esc(x.n)}</button>`).join("")}</div>
+  <div class="seq">${pick.map((p,j)=>`<button class="chip" data-back="${j}"><span class="n">${j+1}</span>${esc(p.t)}</button>`).join("")}</div>
+  <div class="pool">${pool.filter(p=>!pick.includes(p)).map(p=>`<button class="chip" data-p="${p.i}">${esc(p.t)}</button>`).join("")}</div>
+  <div class="fb" id="fb"></div><div class="row"><button class="btn" id="ck" ${pick.length<seq.length?"disabled":""}>Check order</button><button class="btn ghost" id="rs">Start over</button></div>`;
+  el.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>order(el,w,+b.dataset.set));
+  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pick.push(pool.find(p=>p.i==b.dataset.p));draw()});
+  el.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.back);draw()});
+  Q("rs").onclick=()=>{pick=[];draw()};
+  Q("ck").onclick=()=>{const bad=pick.findIndex((p,j)=>seq[j]!=p.t&&!(seq[j]==p.t));const ok=pick.every((p,j)=>p.t==seq[j]);
+   el.querySelectorAll("[data-back]").forEach((b,j)=>b.classList.add(pick[j].t==seq[j]?"right":"wrong"));
+   fb(Q("fb"),ok,ok?"Perfect order.":"Item "+(bad+1)+" is out of place. Green ones are right; tap a red one to redo from there.")};
+ };draw();
+}
+function recite(el,w,setIdx,only){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const sets=W[w].sets.filter(s=>s.rec);const si=setIdx||0;const s=sets[si];const L=s.lines;
+ const setBtns=`<div class="row" style="margin-top:0">${sets.map((x,j)=>`<button class="btn ${j==si?"":"ghost"}" data-set="${j}">${esc(x.n)}</button>`).join("")}</div>`;
+ const bindSets=()=>el.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>recite(el,w,+b.dataset.set));
+ if(!only){
+  el.innerHTML=setBtns+`<p class="hint" style="margin-top:14px">Overview</p><p>Read it through once, out loud. Then recite it from memory, one line at a time. A line you miss shows the words to focus on, then comes back until you get it.</p><ol class="ov">${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ol><div class="row"><button class="btn gold" id="go">Start reciting</button></div>`;
+  bindSets();Q("go").onclick=()=>run(L.map((_,i)=>i));return;
+ }
+ run(only);
+ function run(list){
+  let queue=[...list];const done=new Set(),tries={},words={};const total=list.length;
+  const step=()=>{
+   if(!queue.length){
+    const missed=list.filter(i=>tries[i]);const focus=Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,14);
+    el.innerHTML=setBtns+`<p class="hint" style="margin-top:14px">Recite done</p><div class="score">${total-missed.length} / ${total}</div><p>lines right on the first try.</p>${focus.length?`<p style="margin:12px 0 0"><b>Words to focus on</b></p><div class="focus">${focus.map(([x,n])=>`<span>${esc(x)}${n>1?`<small>×${n}</small>`:""}</span>`).join("")}</div>`:""}${missed.length?`<p style="margin:8px 0 0"><b>Lines that came back</b></p><ol class="ov">${missed.map(i=>`<li value="${i+1}">${esc(L[i])}</li>`).join("")}</ol>`:""}<div class="row">${missed.length?`<button class="btn gold" id="miss">${missed.length==1?"Recite that line again":"Recite only those "+missed.length+" lines"}</button>`:""}<button class="btn" id="again">Recite all again</button><button class="btn ghost" id="ov">Overview</button></div>`;
+    bindSets();if(Q("miss"))Q("miss").onclick=()=>recite(el,w,si,missed);Q("again").onclick=()=>recite(el,w,si,L.map((_,i)=>i));Q("ov").onclick=()=>recite(el,w,si);
+    if(!missed.length)celebrate("Perfect","Every line on the first try.");return;
+   }
+   const i=queue[0];
+   el.innerHTML=setBtns+`<div style="margin-top:14px" class="lbars"><div><b>${queue.length}</b>To go</div><div><b>${Object.keys(tries).filter(k=>!done.has(+k)).length}</b>Coming back</div><div><b>${done.size}</b>Mastered</div></div><div class="cbar"><i style="width:${done.size/total*100}%"></i></div><p class="hint">Line ${i+1} of ${L.length}${tries[i]?" · try again":""}</p>${i?`<p class="prog" style="margin:0">The line before:</p><div class="q">${esc(L[i-1])}</div>`:`<div class="q">Start from the top.</div>`}<form id="rf" class="row"><label for="rl" class="hint" style="width:100%;margin:0">Type the next line</label><input type="text" id="rl" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check</button><button class="btn ghost" type="button" id="hint">First letters</button></form><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   bindSets();
+   Q("hint").onclick=()=>fb(Q("fb"),true,"Starts with: <b>"+esc(L[i].split(" ").map(x=>x[0]).join(" "))+"</b>");
+   Q("rf").onsubmit=e=>{e.preventDefault();if(el.dataset.done)return;const v=Q("rl").value.trim();if(!v)return;el.dataset.done=1;
+    const ok=sim(v,L[i])>=.9;const d=diffWords(v,L[i]);
+    track({q:i?"Next line after: "+L[i-1]:"First line of "+s.n,a:L[i],s:s.n},ok);
+    queue.shift();
+    if(ok){done.add(i);fb(Q("fb"),true,"Correct."+(d.missed.length?" Check the spelling: "+d.html:""))}
+    else{tries[i]=(tries[i]||0)+1;d.missed.forEach(x=>{if(x)words[x]=(words[x]||0)+1});queue.splice(Math.min(2,queue.length),0,i);fb(Q("fb"),false,"Not quite. Focus on the highlighted words:<br><b>"+d.html+"</b><br><span class=\"prog\">This line will come back in a moment.</span>")}
+    Q("nx").hidden=false;Q("nx").focus()};
+   Q("nx").onclick=()=>{delete el.dataset.done;step()};setTimeout(()=>touched&&Q("rl")&&Q("rl").focus(),30);
+  };
+  delete el.dataset.done;step();
+ }
+}
+function check(el,w){
+ const Q=id=>el.querySelector("#"+id)||document.getElementById(id);
+ const final=w==5;const curP=items(w);
+ const prior=[];for(let j=0;j<w;j++)prior.push(...items(j));
+ const n=final?20:10;const nPrior=final?12:(w?3:0);
+ const picks=[...shuf(curP).slice(0,n-nPrior),...shuf(prior).slice(0,nPrior)];
+ const kinds=final?["choose","type","listen"]:w>=4?["choose","type","listen"]:w>=3?["choose","type"]:["choose"];
+ const pq=picsUpTo(w);const nPic=pq.length?(final?4:2):0;
+ const qs=shuf([...picks.slice(0,n-nPic).map(it=>({it,kind:it.a.length>60?"choose":kinds[Math.random()*kinds.length|0]})),...shuf(pq).slice(0,nPic).map(it=>({it,kind:"pic"}))]);
+ const pool=[...curP,...prior,...pq];
+ el.innerHTML=`<p class="hint">${final?"Cumulative final":"Checkpoint"}</p><h3 style="font-size:28px;color:var(--navy)">${n} questions · pass at ${W[w].pass}%</h3><p>${w?`About ${Math.round(nPrior/n*100)}% of the questions review earlier weeks.`:"All from this week."} ${kinds.length>1?"Question types mix: "+kinds.map(k=>MODES[k].toLowerCase()).join(", ")+".":""}</p><div class="row"><button class="btn gold" id="go">Start checkpoint</button></div>`;
+ Q("go").onclick=()=>quiz(el,pool,"choose",w,(p,r,t)=>{const was=S.best[w];if(was==null||p>was)S.best[w]=p;save();const ok=p>=W[w].pass;if(ok)setTimeout(()=>celebrate(w<5?"Week "+(w+1)+" passed":"Flight plan complete",w<5?"Week "+(w+2)+" is open. Keep climbing.":"All six weeks done. Outstanding."),150);
+  el.innerHTML=`<p class="hint">${final?"Final":"Checkpoint"} result</p><div class="score">${p}%</div><p>${r} of ${t} correct. ${ok?(w<5?"Passed: week "+(w+2)+" is open.":"Passed: all six weeks complete."):"You need "+W[w].pass+"%. Review the notes and try again."}</p><div class="row">${ok&&w<5?`<button class="btn gold" id="nw">Go to week ${w+2}</button>`:""}<button class="btn ghost" id="rt">Try again</button></div>`;
+  path();if(Q("nw"))Q("nw").onclick=()=>{cur=w+1;mode=null;render();Q("week").scrollIntoView({behavior:"smooth"})};Q("rt").onclick=()=>check(el,w)},qs);
+}
+
+/* ---------- library ---------- */
+function lib(){
+ $("lib").innerHTML=M.map((t,i)=>`<article class="topic"><h3><small>Reference</small>${esc(t.t)}</h3><ul>${t.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="row"><button class="btn" data-mq="${i}">Quiz</button><button class="btn ghost" data-mm="${i}">Match</button></div></article>`).join("");
+ const pool=i=>M[i].items.map(([q,a])=>({q,a,s:M[i].t}));
+ const show=()=>{$("miscStage").classList.add("on");$("miscStage").scrollIntoView({behavior:"smooth",block:"nearest"})};
+ $("lib").querySelectorAll("[data-mq]").forEach(b=>b.onclick=()=>{show();quiz($("mstage"),pool(+b.dataset.mq),"choose",2)});
+ $("lib").querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{show();match($("mstage"),pool(+b.dataset.mm))});
+}
+
+/* ---------- spice: you-are-here jet, streak, missed-question deck, celebrations ---------- */
+const JET='<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 0L56 30L90 52L90 60L57 50L56 72L68 82L68 88L50 84L32 88L32 82L44 72L43 50L10 60L10 52L44 30Z" fill="currentColor"/></svg>';
+const today=()=>new Date().toDateString();
+function markDay(){S.days=S.days||[];if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60);save();streak()}}
+function streak(){const d=new Set(S.days||[]);let n=0;const t=new Date();if(!d.has(t.toDateString()))t.setDate(t.getDate()-1);while(d.has(t.toDateString())){n++;t.setDate(t.getDate()-1)}
+ const el=$("streak");if(el)el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z" fill="currentColor"/></svg>${n?n+" day streak":"Start your streak today"}`}
+const mkey=it=>it.q+"|"+it.a;
+function track(it,ok){S.miss=S.miss||{};markDay();const k=mkey(it);const had=!!S.miss[k];if(ok){if(had){delete S.miss[k];save()}}else{S.miss[k]={q:it.q,a:it.a,s:it.s||"",svg:it.svg||"",cap:it.cap||"",w:cur};save()}if(had!=!ok&&open(cur))tabs()}
+const missList=()=>Object.values(S.miss||{});
+function celebrate(big,small){
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const c=document.createElement("div");c.className="cele";c.setAttribute("role","status");
+ const colors=["#FFC627","#ffffff","#1a73e8","#C9A24E","#8fb6ff"];
+ c.innerHTML=`<div class="jets">${[0,1,2].map(i=>`<i style="top:${[50,14,86][i]}px"></i><svg viewBox="0 0 100 90" style="right:${i?60:0}px;top:${[26,-10,62][i]}px;color:#fff">${JET.replace('<svg viewBox="0 0 100 90" aria-hidden="true">','').replace('</svg>','')}</svg>`).join("")}</div>`+
+  (reduce?"":Array.from({length:44},()=>`<span class="cf" style="left:${Math.random()*100}vw;background:${colors[Math.random()*colors.length|0]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s"></span>`).join(""))+
+  `<div class="msg"><b>${big}</b><span>${small}</span></div>`;
+ document.body.append(c);const close=()=>c.remove();c.onclick=close;setTimeout(close,3400);
+}
+
+/* ---------- study guide: everything on one page ---------- */
+function buildGuide(){
+ const sec=(t,count,body)=>`<details class="gsec" open><summary>${esc(t)}<small>${count}</small></summary><div class="gin">${body}</div></details>`;
+ const li=(q,a)=>`<li data-gi><b>${esc(q)}:</b> ${esc(a)}</li>`;
+ const tbl=(set,cap)=>`<table class="gt"><caption>${esc(cap||set.n)}</caption><tbody>${set.items.map(([q,a])=>`<tr data-gi><th>${esc(q)}</th><td>${esc(a)}</td></tr>`).join("")}</tbody></table>`;
+ const notCreed=x=>!/Airman's Creed/.test(x.n)&&x.n!="Code of Conduct";
+ const w0=W[0].sets.filter(notCreed);
+ let h="";
+ h+=sec("Quick reference",w0.length+" lists",`<div class="gcards">${w0.map(x=>`<div class="gcard"><h4>${esc(x.n)}</h4><ul>${x.items.map(([q,a])=>x.n=="Space Force core values"?`<li data-gi>${esc(q+" "+a)}</li>`:x.n=="Cadet honor code"?`<li data-gi>${esc(a)}</li>`:x.n=="Air Force core values"?`<li data-gi>${esc(a)}</li>`:li(q,a)).join("")}</ul></div>`).join("")}</div>`);
+ const code=setOf(5,"Code of Conduct");
+ h+=sec("Airman's Creed and Code of Conduct","4 verses · 6 articles",`<div class="gtwo"><div><h4 style="font:800 18px/1 var(--cond);text-transform:uppercase;color:var(--navy);margin:0 0 10px">The Airman's Creed</h4>${CREED.map(v=>`<div class="stanza">${v.map(l=>`<p data-gi>${esc(l)}</p>`).join("")}</div>`).join("")}</div><div><h4 style="font:800 18px/1 var(--cond);text-transform:uppercase;color:var(--navy);margin:0 0 10px">Code of Conduct</h4>${code.items.map(([a,t])=>`<p data-gi><b>${esc(a)}.</b> ${esc(t)}</p>`).join("")}</div></div>`);
+ const ms=setOf(1,"Mission statements");
+ h+=sec("Mission statements",ms.items.length+" missions",`<ul>${ms.items.map(([q,a])=>li(q,a)).join("")}</ul>`);
+ const groups=[...new Set(RANKPICS.map(x=>x.s))];
+ h+=sec("Rank insignia",RANKPICS.length+" pictures",groups.map(g=>`<p class="prog" style="margin:14px 0 4px;font-weight:700">${esc(g.replace(" (pictures)",""))}</p><div class="gallery">${RANKPICS.filter(x=>x.s==g).map(x=>`<div class="ins" data-gi>${x.svg}<b>${esc(x.a)}</b></div>`).join("")}</div>`).join("")+`<p class="src">E-1 Airman Basic wears no insignia.</p>`);
+ h+=sec("Rank names and pay grades","4 tables",`<div class="gtables">${W[2].sets.filter(notCreed).map(x=>tbl(x)).join("")}</div>`);
+ h+=sec("Commands and bases","2 tables",`<div class="gtables">${W[3].sets.filter(notCreed).map(x=>tbl(x)).join("")}</div>`);
+ h+=sec("Chain of command",PEOPLE.length+" leaders",`<div class="people">${PEOPLE.map(p=>`<div class="person" data-gi>${p.photo}<div class="pbody"><div class="rk">${p.svg}</div><small>${esc(p.pos)}</small><b>${esc(p.name)}</b></div></div>`).join("")}</div>`);
+ h+=sec("Timeline",TL.length+" dates",`<table class="gt"><tbody>${TL.map(t=>`<tr data-gi><th>${esc(t.d)}</th><td>${esc(t.e)}</td></tr>`).join("")}</tbody></table>`);
+ h+=sec("Reference library",M.length+" topics",`<div class="gcards">${M.map(t=>`<div class="gcard"><h4>${esc(t.t)}</h4><ul>${t.notes.map(n=>`<li data-gi>${esc(n)}</li>`).join("")}</ul></div>`).join("")}</div>`);
+ h+=sec("Songs","official links",`<p data-gi>The Air Force Song has four verses: learn verse 1 first, then all four. The Space Force Song is "Semper Supra" (Latin for "always above"). The words are in the official Warrior Knowledge Guide and on these official pages:</p><ul><li data-gi><a href="https://www.music.af.mil/Multimedia/AF-Recordings/Air-Force-Song">The U.S. Air Force Song</a> (Air Force Bands)</li><li data-gi><a href="https://www.dvidshub.net/video/964356/official-united-states-air-force-song-lyric-video">Official Air Force Song lyric video</a> (DVIDS)</li><li data-gi><a href="https://www.music.af.mil/spaceforcesong">Semper Supra</a>, official audio (Air Force Bands)</li><li data-gi><a href="https://www.spaceforce.mil/News/Article/3163735/space-force-reveals-official-song-semper-supra/">Space Force reveals its official song</a> (spaceforce.mil)</li></ul><p data-gi>Check off what you know in the Library's songs tracker.</p>`);
+ $("gbody").innerHTML=h;
+ const all=[...$("gbody").querySelectorAll("[data-gi]")];all.forEach(el=>el.dataset.txt=el.textContent.toLowerCase());
+ const orig=new Map(all.map(el=>[el,el.innerHTML]));
+ const search=()=>{const q=$("gq").value.trim().toLowerCase();let n=0;
+  all.forEach(el=>{el.innerHTML=orig.get(el);const hit=!q||el.dataset.txt.includes(q);el.classList.toggle("gone",!hit);if(hit&&q){n++;
+   const walk=nd=>{if(nd.nodeType==3){const i=nd.data.toLowerCase().indexOf(q);if(i>=0){const m=document.createElement("mark");m.className="hit";const r=nd.splitText(i);r.splitText(q.length);m.textContent=r.data;r.replaceWith(m)}}else if(nd.nodeType==1&&!/IMG|SVG|MARK/.test(nd.tagName))[...nd.childNodes].forEach(walk)};walk(el)}});
+  $("gbody").querySelectorAll(".gsec").forEach(d=>{const any=d.querySelector("[data-gi]:not(.gone)");d.hidden=!any;if(q&&any)d.open=true});
+  $("gbody").querySelectorAll(".gcard,.gt").forEach(c=>{c.style.display=q&&!c.querySelector("[data-gi]:not(.gone)")?"none":""});
+  $("gcount").textContent=q?(n?`${n} match${n==1?"":"es"} for “${$("gq").value.trim()}”`:`Nothing matches “${$("gq").value.trim()}”`):"";};
+ $("gq").addEventListener("input",search);
+ $("gall").onclick=()=>{const ds=[...$("gbody").querySelectorAll(".gsec")];const op=ds.some(d=>!d.open);ds.forEach(d=>d.open=op);$("gall").textContent=op?"Close all":"Open all"};
+ const prep=()=>{$("gbody").querySelectorAll(".gsec").forEach(d=>d.open=true);document.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager")};
+ addEventListener("beforeprint",prep);
+ $("gprint").onclick=()=>{prep();setTimeout(print,700)};
+}
+
+/* ---------- timeline view and games ---------- */
+const CATC={"Air Force":"#0067B1","Space Force":"#143B70","AFROTC":"#C9A24E","Heritage":"#8C1D40","Aviation":"#16794a"};
+function buildTimeline(){
+ let cat="All";
+ const decOf=y=>Math.floor(y/10)*10;
+ const draw=()=>{const list=TL.filter(t=>cat=="All"||t.c==cat);let last=null,h="";
+  for(const t of list){const dk=decOf(t.y);if(dk!==last){h+=`<li class="dec" id="dec${dk}">${dk}s</li>`;last=dk}
+   const [day,...rest]=t.d.split(" ");const hasDay=/^\d+$/.test(day)&&rest.length;const year=String(Math.floor(t.y));
+   h+=`<li class="ev ${/birthday/i.test(t.e)?"bday":""}" style="--cc:${CATC[t.c]}"><div class="dt">${hasDay?`<b>${year}</b>${day} ${rest[0]}`:/^[A-Z][a-z]{2} /.test(t.d)?`<b>${year}</b>${t.d.split(" ")[0]}`:`<b>${year}</b>`}</div><div class="card"><small>${esc(t.c)}</small>${esc(t.e)}</div></li>`}
+  $("tllist").innerHTML=h;
+  const decs=[...new Set(list.map(t=>decOf(t.y)))];
+  $("tlera").innerHTML=decs.map(d=>`<button type="button" data-dec="${d}">${d}s</button>`).join("");
+ };
+ $("tlcat").innerHTML=["All",...Object.keys(CATC)].map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c=="All"}">${c=="All"?"":`<i style="--cc:${CATC[c]}"></i>`}${c}</button>`).join("");
+ $("tlcat").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;$("tlcat").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()};
+ $("tlera").onclick=e=>{const b=e.target.closest("[data-dec]");if(b)$("dec"+b.dataset.dec).scrollIntoView({behavior:"smooth"})};
+ draw();
+ $("tlmodes").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;$("tlmodes").querySelectorAll("[data-g]").forEach(x=>x.setAttribute("aria-pressed",x==b));tlGame(b.dataset.g)};
+ tlGame("order");
+}
+function tlGame(g){
+ const el=$("tlstage");const Q=id=>el.querySelector("#"+id)||document.getElementById(id);delete el.dataset.done;
+ if(g=="year")return quiz(el,TLITEMS,"choose",3,null,shuf(TLITEMS).slice(0,10).map(it=>({it,kind:"choose"})));
+ if(g=="what"){const rev=TL.map(t=>({q:"What happened on "+t.d+"?",a:t.e,s:"Timeline: "+t.c}));return quiz(el,rev,"choose",3,null,shuf(rev).slice(0,10).map(it=>({it,kind:"choose"})))}
+ if(g=="cards")return learn(el,TL.map(t=>({q:t.d,a:t.e,s:"Timeline: "+t.c})));
+ if(g=="who"){
+  let i=0,right=0,clue=1;const list=shuf(WHO).slice(0,6);
+  const next=()=>{
+   if(i>=list.length){el.innerHTML=`<p class="hint">Who am I? done</p><div class="score">${right} / ${list.length}</div><div class="row"><button class="btn" id="again">Play again</button></div>`;Q("again").onclick=()=>tlGame("who");return}
+   const it=list[i];const others=shuf(WHO.filter(x=>x!=it)).slice(0,3).map(x=>x.a);const choices=shuf([it.a,...others]);
+   el.innerHTML=`<p class="hint">Figure ${i+1} of ${list.length} · fewer clues, more points</p><div class="q">Who am I?</div><ol class="clues">${it.c.slice(0,clue).map(c=>`<li>${esc(c)}</li>`).join("")}</ol>${clue<3?`<div class="row" style="margin-top:8px"><button class="btn ghost" id="more">Another clue</button></div>`:""}<div class="opts">${choices.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="nx" hidden>Next</button></div>`;
+   if(Q("more"))Q("more").onclick=()=>{clue++;next()};
+   el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(el.dataset.done)return;el.dataset.done=1;const ok=b.dataset.o==it.a;if(ok)right++;b.classList.add(ok?"right":"wrong");el.querySelectorAll(".opt").forEach(x=>{if(x.dataset.o==it.a)x.classList.add("right")});fb(Q("fb"),ok,(ok?`Correct, with ${clue} clue${clue==1?"":"s"}.`:`It was <b>${esc(it.a)}</b>.`)+` <span class="prog">${esc(it.c[2])}.</span>`);Q("nx").hidden=false;Q("nx").focus()});
+   Q("nx").onclick=()=>{delete el.dataset.done;i++;clue=1;next()};
+  };return next();
+ }
+ // put in order: 5 random events, earliest first
+ const set=shuf(TL).slice(0,5);const seq=[...set].sort((a,b)=>a.y-b.y);let pick=[];const pool=shuf(set);
+ const draw=()=>{el.innerHTML=`<p class="hint">Put these 5 events in order, earliest first. Tap an event to place it; tap a placed one to take it back.</p><div class="seq">${pick.map((p,j)=>`<button class="chip" data-back="${j}"><span class="n">${j+1}</span>${esc(p.e)}</button>`).join("")}</div><div class="pool">${pool.filter(p=>!pick.includes(p)).map(p=>`<button class="chip" data-p="${TL.indexOf(p)}">${esc(p.e)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="row"><button class="btn" id="ck" ${pick.length<5?"disabled":""}>Check order</button><button class="btn ghost" id="rs">New set</button></div>`;
+  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pick.push(TL[+b.dataset.p]);draw()});
+  el.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.back);draw()});
+  Q("rs").onclick=()=>tlGame("order");
+  Q("ck").onclick=()=>{const ok=pick.every((p,j)=>p==seq[j]);el.querySelectorAll("[data-back]").forEach((b,j)=>{b.classList.add(pick[j]==seq[j]?"right":"wrong");b.querySelector(".n").textContent=pick[j].d});
+   fb(Q("fb"),ok,ok?"Perfect order.":"Not quite. The dates are now shown on each event: green ones are in the right spot.");if(ok)celebrate("In order","Every event in the right place.")};
+ };draw();
+}
+
+/* ---------- tabs: one section at a time ---------- */
+const VIEWS={home:"home",week:"week",guide:"guide",timeline:"timeline",test:"test",library:"library",misc:"library"};
+function go(v,push=true){v=VIEWS[v]||"home";
+ document.querySelectorAll("[data-view]").forEach(el=>el.hidden=el.dataset.view!=v);
+ document.querySelectorAll(".mh-tabs a").forEach(a=>{if(a.dataset.go==v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(push&&location.hash!="#"+v)history.pushState(null,"","#"+v);
+ scrollTo({top:0,behavior:"instant"});$("mh").classList.remove("mh-hidden");
+ if(v=="test"&&!$("tstage").innerHTML)practiceTest();
+}
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const v=a.getAttribute("href").slice(1);if(VIEWS[v]){e.preventDefault();go(v);if(e.detail>0)a.blur()}});
+addEventListener("popstate",()=>go(location.hash.slice(1),false));
+addEventListener("hashchange",()=>{go(location.hash.slice(1),false);requestAnimationFrame(()=>scrollTo(0,0))});
+$("path").onclick=e=>{const b=e.target.closest(".lvl");if(!b)return;cur=+b.dataset.w;mode=null;render();go("week")};
+{ // masthead: hide going down, back going up; with a mouse, point at the top edge to bring it back
+ const mh=$("mh");let lastY=scrollY,timer,peeking=false;
+ const show=()=>mh.classList.remove("mh-hidden");
+ const hide=()=>{if(mh.contains(document.activeElement)||$("keys").open)return;mh.classList.add("mh-hidden")};
+ addEventListener("scroll",()=>{const y=scrollY,down=y>lastY+4,up=y<lastY-4;if(y<80||up)show();else if(down)hide();if(down||up)lastY=y;if(y<80)peeking=false},{passive:true});
+ mh.addEventListener("focusin",show);
+ if(matchMedia("(hover: hover) and (pointer: fine)").matches){
+  const edge=Object.assign(document.createElement("div"),{className:"mh-edge"});edge.setAttribute("aria-hidden","true");document.body.append(edge);
+  const sync=()=>edge.classList.toggle("on",mh.classList.contains("mh-hidden"));new MutationObserver(sync).observe(mh,{attributes:true,attributeFilter:["class"]});
+  let pend=false;addEventListener("mousemove",e=>{if(e.clientY<=24&&mh.classList.contains("mh-hidden")){clearTimeout(timer);pend=false;show();peeking=true}else if(peeking&&!pend&&scrollY>=80&&e.clientY>mh.offsetHeight+30){pend=true;timer=setTimeout(()=>{pend=false;if(peeking){hide();peeking=false}},600)}else if(e.clientY<=mh.offsetHeight){clearTimeout(timer);pend=false}});
+  mh.addEventListener("mouseenter",()=>clearTimeout(timer));
+  mh.addEventListener("mouseleave",()=>{if(!peeking||scrollY<80)return;clearTimeout(timer);timer=setTimeout(()=>{hide();peeking=false},600)});
+  sync();
+ }
+}
+{ // back to the top, or down to the end
+ const wrap=document.createElement("div");wrap.className="scroll-btns";
+ const arrow=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>`;
+ wrap.innerHTML=`<button type="button" class="scroll-btn" id="toTop" aria-label="Back to the top" title="Back to the top" hidden>${arrow("M3.5 10 8 5.5l4.5 4.5")}</button>`;
+ document.body.append(wrap);
+ const sm=matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+ const upd=()=>{$("toTop").hidden=scrollY<500};
+ $("toTop").onclick=()=>{scrollTo({top:0,behavior:sm});$("mh").classList.remove("mh-hidden")};
+ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);new ResizeObserver(upd).observe(document.body);upd();
+}
+{const dlg=$("keys");const openK=()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}};
+ document.querySelectorAll("[data-keys]").forEach(b=>b.onclick=openK);$("keysClose").onclick=()=>dlg.close();
+ const vis=el=>{if(!el||!el.offsetParent)return 0;const r=el.getBoundingClientRect();return Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))};
+ const shown=el=>el&&!el.hidden&&el.offsetParent;
+ addEventListener("keydown",e=>{
+  const t=e.target;if(dlg.open)return;if(e.key=="Escape"){const c=document.querySelector(".cele");if(c){c.remove();return}}
+  if(t.matches("input,textarea,select")||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key=="?"){e.preventDefault();openK();return}
+  if(t.matches("button")&&(e.key==" "||e.key=="Enter"))return; // the focused button handles it
+  const st=[$("stage"),$("tstage"),$("mstage"),$("tlstage")].sort((a,b)=>vis(b)-vis(a))[0];const q=sel=>st.querySelector(sel);const k=e.key;
+  const click=el=>{if(el){e.preventDefault();el.click();return true}return false};
+  if(e.shiftKey&&(k=="ArrowLeft"||k=="ArrowRight")){const n=cur+(k=="ArrowRight"?1:-1);if(n>=0&&n<6&&open(n)){e.preventDefault();cur=n;mode=null;render()}return}
+  if(q("#flip")){if(k=="1")return click(q("#still"));if(k=="2")return click(q("#know"));if(k==" "||k=="Enter")return click(q("#fl"));if(k=="ArrowRight")return click(q("#next"));if(k=="ArrowLeft")return click(q("#prev"));if(k=="s"||k=="S")return click(q("#sh"))}
+  if(/^[1-4]$/.test(k)){const o=st.querySelectorAll(".opts .opt")[+k-1];if(o&&!st.dataset.done)return click(o)}
+  if((k=="t"||k=="T")&&q("[data-v='1']"))return click(q("[data-v='1']"));
+  if((k=="f"||k=="F")&&q("[data-v='0']"))return click(q("[data-v='0']"));
+  if((k=="Enter"||k=="ArrowRight")&&shown(q("#nx")))return click(q("#nx"));
+  if((k=="r"||k=="R")&&q("#rv"))return click(q("#rv"));
+  if((k=="h"||k=="H")&&q("#hint"))return click(q("#hint"));
+  if(k=="/"){e.preventDefault();go("guide");setTimeout(()=>$("gq").focus(),50);return}
+  if((k=="p"||k=="P")){e.preventDefault();go("test");return}
+  if(e.shiftKey&&/^Digit[1-6]$/.test(e.code)){e.preventDefault();go(["home","week","guide","timeline","test","library"][+e.code.slice(5)-1]);return}
+  if((k=="["||k=="]")&&st.id=="stage"){const bs=[...$("tabs").querySelectorAll("button")];const i=bs.findIndex(b=>b.getAttribute("aria-pressed")=="true");const nb=bs[(i+(k=="]"?1:-1)+bs.length)%bs.length];if(nb){e.preventDefault();nb.click();nb.focus()}}
+ });}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;tabs();run(mode,$("stage"),items(cur),cur)};
+{const SONGS=[["afs1","Air Force Song: verse 1"],["afs2","Air Force Song: verse 2 (advanced)"],["afs3","Air Force Song: verse 3 (advanced)"],["afs4","Air Force Song: verse 4 (advanced)"],["sfs","Space Force Song"]];S.songs=S.songs||{};
+ $("songs").innerHTML=SONGS.map(([k,l])=>`<label><input type="checkbox" data-song="${k}" ${S.songs[k]?"checked":""}> ${l}</label>`).join("");
+ $("songs").onchange=e=>{const k=e.target.dataset.song;if(k){S.songs[k]=e.target.checked;save()}}}
+$("staff").checked=!!S.staff;$("staff").onchange=e=>{S.staff=e.target.checked;save();render()};
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+streak();render();lib();buildGuide();buildTimeline();practiceTest();go(location.hash.slice(1)||"home",false);addEventListener("load",()=>scrollTo(0,0));
+}
+</script>
+</body>
+</html>
