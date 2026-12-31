@@ -65,7 +65,9 @@ Open [det607-warrior-knowledge.vercel.app](https://det607-warrior-knowledge.verc
 | 5 | Chain of command, with portraits | Listening and picture questions | 80% |
 | 6 | Code of Conduct and the full Creed, then a cumulative final | Recite line by line | 90% |
 
-Instructors can open every week at once with **Instructor view** on the home screen.
+Each week opens with a **Begin learning** screen: cadets read the study notes first, and once they begin (or pick any practice mode) the notes hide so answers come from memory. They can peek or go back to studying, except during the checkpoint.
+
+Instructors can open every week at once by adding `?instructor` to the address, for example `https://det607-warrior-knowledge.vercel.app/?instructor`. Cadets don't see the switch.
 
 ## Ways to study
 

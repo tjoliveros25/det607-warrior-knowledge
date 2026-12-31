@@ -75,8 +75,8 @@ button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outl
 .meter-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s ease}
 .next{border-top:1px solid rgba(255,255,255,.25);padding-top:18px;max-width:380px}
 .next strong{display:block;font:800 clamp(24px,2.4vw,32px)/1.05 var(--cond);margin-top:8px}
-.staff{display:flex;align-items:center;gap:10px;color:#dbe4f5;font-size:14px;cursor:pointer}
-.staff input{width:20px;height:20px;accent-color:var(--gold)}
+.staff{display:flex;align-items:center;gap:10px;color:#dbe4f5;font-size:14px}.staff[hidden]{display:none}
+
 @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-r{clip-path:none;padding:28px max(4vw,18px) 34px}.hero-r::before{inset:0 0 auto 0;width:auto;height:6px;clip-path:none}}
 
 .ticker{display:flex;align-items:stretch;background:var(--deep);border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:2}
@@ -141,6 +141,10 @@ button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outl
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
 @media(max-width:880px){.cols{grid-template-columns:minmax(0,1fr)}}
 .notes{background:#fff;padding:clamp(18px,2.5vw,28px);border-top:6px solid var(--wk);box-shadow:0 10px 30px -22px rgba(9,23,44,.5);align-self:start}
+.startcard{display:grid;place-items:center;text-align:center;min-height:320px;align-content:center;gap:4px;max-width:520px;margin:0 auto}
+.startcard p{margin:6px 0}.startcard .row{justify-content:center;margin-top:12px}
+.nhide{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.nhide p{margin:4px 0 0;color:var(--ink);max-width:60ch}.nhide .row{margin:0;flex-wrap:wrap}
 .notes>p:first-child{font-size:17px;color:var(--ink);margin-top:0}
 .notes h3{font:800 22px/1.05 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .notes h3::before{content:"";width:14px;height:14px;background:var(--wk);transform:skewX(-18deg)}
@@ -467,7 +471,7 @@ footer a{color:var(--gold)}
    <div class="meter-bar"><i id="pbar"></i></div>
    <div class="next"><span class="kick" id="nextKick">Up next</span><strong id="nextUp">Week 1: Foundations</strong></div>
    <span class="streak" id="streak"></span>
-   <label class="staff"><input type="checkbox" id="staff"> Instructor view: open every week</label>
+   <span class="staff" id="staff" hidden>Instructor view: every week is open</span>
   </div>
  </div>
  <div class="ticker" aria-label="Study tips">
@@ -824,8 +828,10 @@ const thv=i=>`--wk:${TH[i].c};--wkd:${TH[i].d};--wkt:${TH[i].t};--wka:${TH[i].a}
 const TIPS=["Say each answer out loud before you flip the card","Integrity First. Service Before Self. Excellence In All We Do.","Checkpoints mix in earlier weeks, so keep reviewing","Officer rank names are the same in the Air Force and Space Force","18 Sep 1947: the Air Force becomes a separate service","20 Dec 2019: the Space Force is established","Stuck on a typed answer? Use the first-letter hint","Your progress saves in this browser","Instructors can open every week from the panel above","Practice the songs from the official Warrior Knowledge Guide","New: picture questions for rank insignia and the chain of command","Take the practice test any time: it never changes your progress","Press ? for keyboard shortcuts: Space flips a card, 1 to 4 picks an answer","Missed a question? It waits for you in Review misses until you get it right","Build the line: tap the words of the Creed in order"];
 {const t=TIPS.map(x=>`<span>${x}</span>`).join("");document.getElementById("track").innerHTML=t+`<span aria-hidden="true" style="display:contents">${TIPS.map(x=>`<span aria-hidden="true">${x}</span>`).join("")}</span>`}
 const KEY="wk607-v1";let touched=false;addEventListener("pointerdown",()=>touched=true,true);addEventListener("keydown",()=>touched=true,true);
-let S={best:{},staff:false};
+let S={best:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+delete S.staff; // the old on-page switch is gone: instructors add ?instructor to the address
+const STAFF=/[?&]instructor(=|&|$)/i.test(location.search);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -835,9 +841,9 @@ const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let 
 const sim=(a,b)=>{a=norm(a);b=norm(b);const L=Math.max(a.length,b.length)||1;return 1-lev(a,b)/L};
 const items=w=>W[w].sets.flatMap(s=>s.items.map(([q,a])=>({q,a,s:s.n})));
 const passed=w=>(S.best[w]||0)>=W[w].pass;
-const open=w=>S.staff||w==0||passed(w-1);
+const open=w=>STAFF||w==0||passed(w-1);
 let cur=0;for(let i=0;i<6;i++)if(open(i))cur=i;
-let mode=null;
+let mode=null,practicing=false,peek=false,shownWeek=-1;
 const MODES={adapt:"Learn",build:"Build the line",review:"Review misses",all:"Name them all",learn:"Flashcards",choose:"Multiple choice",pics:"Pictures",match:"Matching",order:"Put in order",type:"Type it",fill:"Fill the blank",tf:"True or false",listen:"Listen",speed:"60-second sprint",recite:"Recite",check:"Checkpoint"};
 
 function badges(){$("tabWk").textContent=cur+1;const b=$("tabSt");const st=passed(cur)?"ok":open(cur)?"todo":"";b.className="badge "+st;b.textContent=st=="ok"?"✓":st=="todo"?"!":"";b.title=st=="ok"?"Week "+(cur+1)+" passed":st=="todo"?"Week "+(cur+1)+" checkpoint not passed yet":"";b.setAttribute("aria-label",b.title);b.hidden=!st;$("tabTest").hidden=!(S.test&&S.test.best>=80)}
@@ -854,7 +860,14 @@ function path(){
 function notes(){
  const w=W[cur];
  $("wkLabel").textContent="Week "+(cur+1)+" of 6";$("tabWk").textContent=cur+1;$("week").setAttribute("style",thv(cur));$("wm").textContent=TH[cur].wm;$("wkNum").textContent="0"+(cur+1);$("wkTitle").textContent=w.t;$("wkStyle").textContent=w.style;
- let h=`<p>${esc(w.intro)}</p><div class="ntools"><span class="prog">Study notes</span><span style="display:flex;gap:18px"><button type="button" id="nall">Open all</button><button type="button" class="jump" id="jp">Go to practice</button></span></div><div class="ngrid">`;
+ $("week").classList.toggle("practicing",practicing);
+ if(practicing&&(!peek||mode=="check")){
+  $("notes").innerHTML=`<div class="nhide"><div><span class="prog">Study notes hidden</span><p>${mode=="check"?"The notes stay hidden during the checkpoint. Answer from memory.":"Answer from memory. If you're stuck, a miss is fine: it goes to Review misses so you see it again."}</p></div><div class="row">${mode=="check"?"":'<button type="button" class="btn ghost" id="npeek">Show study notes</button>'}<button type="button" class="btn" id="nend">Back to studying</button></div></div>`;
+  if($("npeek"))$("npeek").onclick=()=>{peek=true;notes()};
+  $("nend").onclick=endPractice;
+  return;
+ }
+ let h=`<p>${esc(w.intro)}</p><div class="ntools"><span class="prog">Study notes</span><span style="display:flex;gap:18px"><button type="button" id="nall">Open all</button>${practicing?'<button type="button" class="jump" id="nhid">Hide notes</button>':'<button type="button" class="jump" id="jp">Go to practice</button>'}</span></div><div class="ngrid">`;
  const det=(name,count,body,openIt)=>`<details class="nset" ${openIt?"open":""}><summary>${esc(name)}<small>${count}</small></summary>${body}</details>`;
  h+=w.sets.filter(s=>!s.noNote).map((s,idx)=>{
   if(s.lines)return det(s.n,(s.n=="Code of Conduct"?s.items.length+" articles":s.lines.length+" lines"),(s.n=="Code of Conduct"?s.items.map(([a,t])=>`<p><b>${a}.</b> ${esc(t)}</p>`).join(""):`<ol>${s.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`),idx<3);
@@ -864,7 +877,8 @@ function notes(){
  h+=`</div>`;
  if(cur>0)h+=`<p class="src">Keep reviewing weeks 1 to ${cur}: the checkpoint mixes in earlier material.</p>`;
  $("notes").innerHTML=h;
- $("jp").onclick=()=>{const t=document.querySelector(".practice");scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})};
+ if($("jp"))$("jp").onclick=()=>{const t=document.querySelector(".practice");scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})};
+ if($("nhid"))$("nhid").onclick=()=>{peek=false;notes()};
  $("nall").onclick=()=>{const ds=[...$("notes").querySelectorAll("details")];const op=ds.some(d=>!d.open);ds.forEach(d=>d.open=op);$("nall").textContent=op?"Close all":"Open all"};
 }
 function tabs(){
@@ -876,7 +890,18 @@ function tabs(){
  const btn=m=>`<button data-m="${m}" aria-pressed="${m==mode}" class="${w.rec.includes(m)?"rec":""}">${MODES[m]}${m=="review"?` (${missList().length})`:""}</button>`;
  $("tabs").innerHTML=G.map(([g,ms])=>{const b=ms.filter(m=>list.includes(m));return b.length?`<div class="mg"><span>${g}</span><div>${b.map(btn).join("")}</div></div>`:""}).join("");
 }
-function render(){path();$("tabWk").textContent=cur+1;if(!open(cur)){$("wkLabel").textContent="Week "+(cur+1)+" of 6";$("week").setAttribute("style",thv(cur));$("wm").textContent=TH[cur].wm;$("wkNum").textContent="0"+(cur+1);$("wkTitle").textContent=W[cur].t;$("wkStyle").textContent=W[cur].style;$("notes").innerHTML="";$("tabs").innerHTML="";$("stage").innerHTML=`<div class="lockmsg"><div><h3>Week ${cur+1} is locked</h3><p>Pass the week ${cur} checkpoint with ${W[cur-1].pass}% or more to open it.</p></div></div>`;return}notes();tabs();run(mode,$("stage"),items(cur),cur)}
+function render(){path();if(cur!==shownWeek){shownWeek=cur;practicing=false;peek=false}$("tabWk").textContent=cur+1;if(!open(cur)){$("wkLabel").textContent="Week "+(cur+1)+" of 6";$("week").setAttribute("style",thv(cur));$("wm").textContent=TH[cur].wm;$("wkNum").textContent="0"+(cur+1);$("wkTitle").textContent=W[cur].t;$("wkStyle").textContent=W[cur].style;$("notes").innerHTML="";$("tabs").innerHTML="";$("stage").innerHTML=`<div class="lockmsg"><div><h3>Week ${cur+1} is locked</h3><p>Pass the week ${cur} checkpoint with ${W[cur-1].pass}% or more to open it.</p></div></div>`;return}notes();tabs();if(practicing)run(mode,$("stage"),items(cur),cur);else startScreen()}
+
+function startScreen(){
+ const w=W[cur];$("stage").removeAttribute("data-done");
+ $("stage").innerHTML=`<div class="startcard"><p class="hint">Week ${cur+1} · ${esc(w.t)}</p><h3>Ready to practice?</h3><p>Read the study notes first. When you begin, the notes hide so every answer comes from memory. You can go back to studying at any time.</p><p class="prog">You'll start with <b>${esc(MODES[mode])}</b>, or pick any mode above.</p><div class="row"><button type="button" class="btn gold" id="begin">Begin learning</button></div></div>`;
+ $("begin").onclick=()=>beginPractice(mode);
+}
+function beginPractice(m){
+ mode=m;practicing=true;peek=false;notes();tabs();run(mode,$("stage"),items(cur),cur);
+ const t=document.querySelector(".practice");scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"});
+}
+function endPractice(){practicing=false;peek=false;render();const t=$("notes");scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})}
 
 /* ---------- activities, reusable for weeks and the library ---------- */
 function opts(it,pool,k){const same=pool.filter(x=>x.s==it.s&&x.a!=it.a);const src=same.length>=k-1?same:pool.filter(x=>x.a!=it.a);const others=shuf(src.map(x=>x.a)).filter((v,i,a)=>a.indexOf(v)==i).slice(0,k-1);return shuf([it.a,...others])}
@@ -1344,11 +1369,11 @@ $("path").onclick=e=>{const b=e.target.closest(".lvl");if(!b)return;cur=+b.datas
   if(e.shiftKey&&/^Digit[1-6]$/.test(e.code)){e.preventDefault();go(["home","week","guide","timeline","test","library"][+e.code.slice(5)-1]);return}
   if((k=="["||k=="]")&&st.id=="stage"){const bs=[...$("tabs").querySelectorAll("button")];const i=bs.findIndex(b=>b.getAttribute("aria-pressed")=="true");const nb=bs[(i+(k=="]"?1:-1)+bs.length)%bs.length];if(nb){e.preventDefault();nb.click();nb.focus()}}
  });}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;tabs();run(mode,$("stage"),items(cur),cur)};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;if(!practicing)return beginPractice(m);mode=m;notes();tabs();run(mode,$("stage"),items(cur),cur)};
 {const SONGS=[["afs1","Air Force Song: verse 1"],["afs2","Air Force Song: verse 2 (advanced)"],["afs3","Air Force Song: verse 3 (advanced)"],["afs4","Air Force Song: verse 4 (advanced)"],["sfs","Space Force Song"]];S.songs=S.songs||{};
  $("songs").innerHTML=SONGS.map(([k,l])=>`<label><input type="checkbox" data-song="${k}" ${S.songs[k]?"checked":""}> ${l}</label>`).join("");
  $("songs").onchange=e=>{const k=e.target.dataset.song;if(k){S.songs[k]=e.target.checked;save()}}}
-$("staff").checked=!!S.staff;$("staff").onchange=e=>{S.staff=e.target.checked;save();render()};
+$("staff").hidden=!STAFF;
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 streak();render();lib();buildGuide();buildTimeline();practiceTest();go(location.hash.slice(1)||"home",false);addEventListener("load",()=>scrollTo(0,0));
 }
