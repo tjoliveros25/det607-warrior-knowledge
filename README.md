@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://det607-warrior-knowledge.vercel.app/"><b>Live site</b></a> ·
   <a href="#use-it"><b>Use it</b></a> ·
   <a href="#what-it-does"><b>What it does</b></a> ·
   <a href="#the-six-weeks"><b>The six weeks</b></a> ·
@@ -26,9 +27,7 @@ Six weeks, each building on the last. Learn a little, recall it the next week, k
 
 It runs in your browser, and your progress stays on your own device.
 
-<!-- After you deploy on Vercel, add your live link on the next line, for example:
-**Live site:** https://det607-warrior-knowledge.vercel.app
--->
+<p align="center"><b>Live site:</b> <a href="https://det607-warrior-knowledge.vercel.app/">det607-warrior-knowledge.vercel.app</a></p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" alt="A tour of the site: the home screen with the six-week flight path, week 3's rank structure with picture questions using official insignia, flashcards, the history timeline, the searchable study guide, the practice test and a checkpoint celebration" width="720">
@@ -36,7 +35,7 @@ It runs in your browser, and your progress stays on your own device.
 
 ## Use it
 
-Open the site in any browser, on a computer, tablet or phone. There's no account to make and nothing to install.
+Open [det607-warrior-knowledge.vercel.app](https://det607-warrior-knowledge.vercel.app/) in any browser, on a computer, tablet or phone. There's no account to make and nothing to install.
 
 **Offline:** on GitHub, choose **Code → Download ZIP**, unzip it, and open `index.html`. Everything works without internet, fonts and pictures included.
 
